@@ -1,0 +1,17 @@
+# Environment and secrets
+.env
+.env.*
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Test cache
+.pytest_cache/
+
+# Desk sessions
+sessions/
+
+# Generated package metadata
+*.egg-info/

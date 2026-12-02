@@ -1,0 +1,6 @@
+google-genai
+python-dotenv
+httpx
+
+
+pip install -U openai
