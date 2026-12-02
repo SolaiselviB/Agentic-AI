@@ -39,3 +39,6 @@ Test 2: Memory after history trimming
 - Limitation observed: The terminal also reported that the history
   exceeded the token limit when no complete turn could be removed. The
   recorded test did not reach 40 turns.
+
+
+  
