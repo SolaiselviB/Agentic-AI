@@ -5,12 +5,13 @@ from pathlib import Path
 from pgvector.psycopg import register_vector
 from psycopg.types.json import Jsonb
 
-from desk.chunking import chunk_text
-from desk.embeddings import generate_embedding, generate_embeddings
+from desk.chunking import chunk_markdown
+from desk.embeddings import generate_embeddings
 from desk.database import get_connection
 
 
 POLICY_DIR = Path("seed_data/policies")
+
 
 
 def ingest_policies():
@@ -19,43 +20,88 @@ def ingest_policies():
     inserted = 0
     skipped = 0
     updated = 0
+    deleted = 0
 
     with get_connection() as conn:
         register_vector(conn)
 
-        with conn.cursor() as cur:
-            for file_path in files:
-                content = file_path.read_text(encoding="utf-8")
-                chunks = chunk_text(content)
+        for file_path in files:
+            source = file_path.name
+            content = file_path.read_text(encoding="utf-8")
 
-                print(f"\nProcessing: {file_path.name}")
+            chunks = chunk_markdown(content)
 
-                for index, chunk in enumerate(chunks):
-                    source = file_path.name
+            print(f"\nProcessing: {source}")
+            print(f"Structure-aware chunks: {len(chunks)}")
 
-                    # Check whether this chunk already exists
-                    cur.execute(
-                        """
-                        SELECT content
-                        FROM document_chunks
-                        WHERE source = %s AND chunk_index = %s
-                        """,
-                        (source, index),
-                    )
+            # Read existing chunks for this document.
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT chunk_index, content, metadata
+                    FROM document_chunks
+                    WHERE source = %s
+                    """,
+                    (source,),
+                )
 
-                    existing = cur.fetchone()
+                existing_rows = cur.fetchall()
 
-                    if existing and existing[0] == chunk:
-                        skipped += 1
-                        continue
+            existing = {
+                row[0]: {
+                    "content": row[1],
+                    "metadata": row[2],
+                }
+                for row in existing_rows
+            }
 
-                    # Generate embedding only for new or changed content
-                    embedding = generate_embedding(chunk)
+            pending = []
 
-                    metadata = {
-                        "document_type": "policy",
-                        "model": "gemini-embedding-2",
-                    }
+            # Identify new or changed chunks.
+            for index, chunk in enumerate(chunks):
+                chunk_content = chunk["content"]
+
+                metadata = {
+                    **chunk["metadata"],
+                    "model": "gemini-embedding-2",
+                }
+
+                old = existing.get(index)
+
+                if (
+                    old
+                    and old["content"] == chunk_content
+                    and old["metadata"] == metadata
+                ):
+                    skipped += 1
+                    continue
+
+                pending.append((index, chunk_content, metadata, old is not None))
+
+            # Generate all required embeddings in one batch.
+            if pending:
+                vectors = generate_embeddings(
+                    [item[1] for item in pending]
+                )
+            else:
+                vectors = []
+
+            # Update the database only after embedding generation succeeds.
+            with conn.cursor() as cur:
+
+                # Remove obsolete chunks from the old chunking structure.
+                cur.execute(
+                    """
+                    DELETE FROM document_chunks
+                    WHERE source = %s AND chunk_index >= %s
+                    """,
+                    (source, len(chunks)),
+                )
+
+                deleted += cur.rowcount
+
+                for item, embedding in zip(pending, vectors):
+                    index, chunk_content, metadata, was_existing = item
 
                     cur.execute(
                         """
@@ -71,32 +117,24 @@ def ingest_policies():
                         (
                             source,
                             index,
-                            chunk,
+                            chunk_content,
                             embedding,
                             Jsonb(metadata),
                         ),
                     )
 
-                    if existing:
+                    if was_existing:
                         updated += 1
                     else:
                         inserted += 1
 
-                print(f"Chunks found: {len(chunks)}")
+            conn.commit()
 
-    print("\n===== INGESTION SUMMARY =====")
+    print("\n===== POLICY INGESTION SUMMARY =====")
     print("New chunks inserted:", inserted)
-    print("Existing chunks skipped:", skipped)
     print("Changed chunks updated:", updated)
-
-
-
-
-
-CATALOG_FILE = Path("seed_data/catalog.csv")
-
-
-
+    print("Unchanged chunks skipped:", skipped)
+    print("Obsolete chunks deleted:", deleted)
 
 
 def ingest_catalog():

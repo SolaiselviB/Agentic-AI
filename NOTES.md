@@ -1,51 +1,101 @@
-Challenge 1 -- One Call
-Test 1: Memory across separate commands
-- desk ask "My name is Ravi" → Desk greeted Ravi.
-- desk ask "What is my name?" → "I don't know your name yet."
-- Result: Separate desk ask commands do not share conversation
-  context.
-Test 2: Unknown return policy
-- Asked: What is Meridian's return window for opened items?
-- Desk said it did not have the return policy and could not confirm
-  eligibility or the deadline.
-- Result: Desk acknowledged missing information instead of
-  inventing a policy.
-Test 3: Long question
-- Asked for the return procedure for brass valves, steel fittings, and
-  industrial pumps.
-- Desk gave general steps and stated that it could not confirm
-  Meridian's actual policy.
-- Latency: 6.25 seconds | Input: 117 tokens | Output:
-  406 tokens
-- Result: Desk provided general guidance while identifying what it
-  did not know.
+# Challenge 1 -- One Call
 
-  
-Challenge 2 -- Conversation
-Test 1: Consistency of order-line extraction
+**Test 1: Memory across separate commands**
+- `desk ask "My name is Ravi"` → Desk greeted Ravi.
+- `desk ask "What is my name?"` → "I don't know your name yet."
+- Result: Separate desk ask commands do not share conversation context.
+
+**Test 2: Unknown return policy**
+- Asked: What is Meridian's return window for opened items?
+- Desk said it did not have the return policy and could not confirm eligibility or the deadline.
+- Result: Desk acknowledged missing information instead of inventing a policy.
+
+**Test 3: Long question**
+- Asked for the return procedure for brass valves, steel fittings, and industrial pumps.
+- Desk gave general steps and stated that it could not confirm Meridian's actual policy.
+- Latency: 6.25 seconds | Input: 117 tokens | Output: 406 tokens
+- Result: Desk provided general guidance while identifying what it did not know.
+
+---
+
+# Challenge 2 -- Conversation
+
+**Test 1: Consistency of order-line extraction**
 - Submitted the same five-email extraction prompt three times.
 - Each attempt returned the same 8 order lines.
 - Missing SKUs, quantities, and units were returned as null.
 - Result: The extraction was consistent across all three attempts.
-Test 2: Memory after history trimming
-- Started a fresh chat and gave Desk the reference code
-  MERIDIAN-4827.
-- Continued the conversation until the history limit triggered removal
-  of older turns.
+
+**Test 2: Memory after history trimming**
+- Started a fresh chat and gave Desk the reference code MERIDIAN-4827.
+- Continued the conversation until the history limit triggered removal of older turns.
 - Asked for the original reference code.
 - Desk replied: Your reference code is MERIDIAN-4827.
-- Result: The first message was preserved and the reference code
-  was recalled after history trimming.
-- Limitation observed: The terminal also reported that the history
-  exceeded the token limit when no complete turn could be removed. The
-  recorded test did not reach 40 turns.
+- Result: The first message was preserved and the reference code was recalled after history trimming.
+- Limitation observed: The terminal also reported that the history exceeded the token limit when no complete turn could be removed. The recorded test did not reach 40 turns.
 
+---
 
-Challenge 3 -- Structured Outputs
+# Challenge 3 -- Structured Outputs
 
-Break It 1: SKU validation against product catalog
+**Break It 1: SKU validation against product catalog**
 - Validated GPT-extracted SKUs against the 200 products in catalog.csv.
 - Initially found 12 valid and 3 invalid SKUs out of 15 (80% validity).
 - Updated validation to use case-insensitive SKU comparison.
 - Final result: 13 valid SKUs and 2 invalid SKUs (86.67% validity).
 - Result: Identified an order number mistakenly extracted as a product SKU and a non-existent SKU.
+
+---
+
+# Challenge 4 -- Naive RAG
+
+## **Challenge 4 – Break It**
+
+1. **Exact SKU lookup:** Retrieved the correct product details.
+   ```
+   Product: Check Valve - PVC - 1/4"
+   Price: $7.76
+   Stock: 230 units
+   ```
+2. **Table-based question:** Correctly retrieved shipping restrictions.
+   ```
+   Ground: Yes | Air: No | International: No
+   Surcharge: $35 per package
+   ```
+3. **Conflicting policies:** Identified both policies instead of choosing one.
+   ```
+   Old policy: 30 days, 15% fee
+   Revised policy: 14 days, 20% fee
+   ```
+4. **Vague follow-up:** Correctly understood the context of “What about for bulk?” and returned the pricing tiers.
+   ```
+   10–49 units: 5%
+   50–199 units: 10%
+   200–499 units: 15%
+   500+ units: Custom quote
+   ```
+5. **Out-of-scope question:** Returned the expected response.
+   ```
+   not in the documents
+   ```
+6. **Retrieval evaluation:** Tested five questions. The correct document ranked first in all five tests. Average returned-result precision was **45%**.
+
+
+
+### Challenge 5 – Advanced RAG
+
+**1. Order Status Lookup**
+- Question: Where is order MS-10422 right now?
+- Output: `not in the documents`
+- Learning: RAG searches indexed documents but cannot access live order data in `orders.db`.
+
+**2. Bulk Discount Calculation**
+- Question: What is a 12% bulk discount on 340 units at ₹1,875 each?
+- Output: ₹76,500 discount; final total ₹5,61,000 (₹1,650 per unit).
+- Learning: Desk calculated correctly and retrieved the published 15% bulk-pricing rule, which requires a written quote.
+
+**3. Order Cancellation**
+- Question: Cancel that order.
+- Output: Desk explained cancellation conditions but did not execute the action.
+- Learning: RAG can retrieve policies but needs database access and action tools to perform operations.
+

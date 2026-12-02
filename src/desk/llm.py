@@ -1,4 +1,4 @@
-
+import json
 import os
 import time
 from desk.schemas import OrderRequest
@@ -133,6 +133,134 @@ def ask_model(question, model=None, temperature=0.7):
 
     raise RuntimeError("Request failed.")
 
+
+#challenge 5
+
+def rewrite_query(question: str, history: str) -> str:
+    """Convert a follow-up question into a standalone search query."""
+
+    if not history.strip():
+        return question
+
+    client = get_client()
+
+    response = client.responses.create(
+        model=MODEL,
+        instructions="""
+        You rewrite follow-up questions into standalone search queries.
+
+        Rules:
+        1. Use conversation history to understand references
+           such as 'it', 'that order', and 'what about'.
+        2. Preserve the user's actual intent.
+        3. Do not answer the question.
+        4. Do not add facts that are not in the conversation.
+        5. If the question is already standalone, keep its meaning.
+        6. Return only the rewritten question.
+        """,
+        input=f"""
+        CONVERSATION HISTORY:
+        {history}
+
+        CURRENT QUESTION:
+        {question}
+
+        STANDALONE SEARCH QUERY:
+        """
+    )
+
+    rewritten = (response.output_text or "").strip()
+
+    return rewritten or question
+
+
+
+# Challenge 5 
+
+
+def rerank_chunks(question: str, chunks: list[dict], top_k: int = 5):
+    """Use GPT to rerank retrieved chunks by relevance."""
+
+    if not chunks:
+        return []
+
+    client = get_client()
+
+    candidates = [
+        {
+            "id": index,
+            "source": chunk["source"],
+            "chunk_index": chunk["chunk_index"],
+            "content": chunk["content"],
+            "metadata": chunk.get("metadata", {}),
+        }
+        for index, chunk in enumerate(chunks)
+    ]
+
+    response = client.responses.create(
+        model=MODEL,
+        instructions="""
+        You are a document relevance evaluator.
+
+        Evaluate how relevant each document chunk is
+        to answering the user's question.
+
+        Return JSON only in this format:
+        {
+            "ranked_ids": [0, 2, 1]
+        }
+
+        Rules:
+        - Rank the most useful chunks first.
+        - Consider factual relevance, not just keyword overlap.
+        - Do not invent information.
+        - Include only IDs from the supplied candidates.
+        - Do not include duplicate IDs.
+        
+        - For questions about current policies, prioritize the latest
+        effective version of the relevant policy.
+        - Compare dates only between documents covering the same policy topic.
+        - Do not prioritize an unrelated document because it has a newer date.
+        - For historical questions, respect the requested date or version.
+        - Retain older versions when they are useful for explaining changes
+        or conflicts.
+        """,
+        input=f"""
+        Question:
+        {question}
+
+        Candidate chunks:
+        {json.dumps(candidates)}
+        """
+    )
+
+    result = json.loads(response.output_text)
+
+    ranked_ids = result["ranked_ids"]
+
+    valid_ids = []
+    for item_id in ranked_ids:
+        if (
+            isinstance(item_id, int)
+            and 0 <= item_id < len(chunks)
+            and item_id not in valid_ids
+        ):
+            valid_ids.append(item_id)
+
+    # Retain any candidates GPT omitted, after its ranked results.
+    valid_ids.extend(
+        index for index in range(len(chunks))
+        if index not in valid_ids
+    )
+
+    reranked = []
+
+    for rank, index in enumerate(valid_ids[:top_k], start=1):
+        chunk = chunks[index].copy()
+        chunk["rerank_position"] = rank
+        reranked.append(chunk)
+
+    return reranked
 
 
 # Challenge 3 – Structured output with validation and repair

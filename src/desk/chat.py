@@ -1,8 +1,7 @@
 from desk.retrieval import retrieve_chunks
 from desk.generation import generate_answer
-from desk.llm import stream_response, MODEL, SYSTEM_PROMPT
 from desk.session import save_session, load_session
-
+from desk.llm import stream_response, MODEL, SYSTEM_PROMPT, rewrite_query
 from dotenv import load_dotenv
 import os
 import tiktoken
@@ -11,7 +10,7 @@ import tiktoken
 load_dotenv()
 
 
-MAX_HISTORY_TOKENS = 100
+MAX_HISTORY_TOKENS = 4000
 
 
 
@@ -163,9 +162,9 @@ def start_chat():
 
         try:
             # 1. Retrieve relevant documents
-            chunks = retrieve_chunks(question, top_k=4)
+          
 
-            # 2. Build conversation context
+                        # 1. Build conversation history
             history = "\n".join(
                 f"{message['role']}: " +
                 "".join(
@@ -175,17 +174,16 @@ def start_chat():
                 for message in messages[:-1]
             )
 
-            # 3. Include previous conversation in the question
-            contextual_question = f"""
-            PREVIOUS CONVERSATION:
-            {history}
+            # 2. Rewrite follow-up into a standalone search query
+            search_query = rewrite_query(question, history)
 
-            CURRENT QUESTION:
-            {question}
-            """
+            print(f"\n[Search query: {search_query}]")
 
-            # 4. Generate grounded answer
-            answer = generate_answer(contextual_question, chunks)
+            # 3. Retrieve using the rewritten query
+            chunks = retrieve_chunks(search_query, top_k=5)
+
+            # 4. Generate grounded answer using the original question
+            answer = generate_answer(question, chunks)
 
             print(answer)
 
