@@ -1,4 +1,5 @@
-
+from desk.retrieval import retrieve_chunks
+from desk.generation import generate_answer
 from desk.llm import stream_response, MODEL, SYSTEM_PROMPT
 from desk.session import save_session, load_session
 
@@ -161,45 +162,45 @@ def start_chat():
         print("\nDesk: ", end="", flush=True)
 
         try:
+            # 1. Retrieve relevant documents
+            chunks = retrieve_chunks(question, top_k=4)
 
-            result = stream_response(messages)
+            # 2. Build conversation context
+            history = "\n".join(
+                f"{message['role']}: " +
+                "".join(
+                    part.get("text", "")
+                    for part in message.get("parts", [])
+                )
+                for message in messages[:-1]
+            )
 
-            answer = result["answer"]
+            # 3. Include previous conversation in the question
+            contextual_question = f"""
+            PREVIOUS CONVERSATION:
+            {history}
 
-            # Store model response in history
+            CURRENT QUESTION:
+            {question}
+            """
+
+            # 4. Generate grounded answer
+            answer = generate_answer(contextual_question, chunks)
+
+            print(answer)
+
+            # 5. Save answer in conversation history
             messages.append({
                 "role": "model",
                 "parts": [{"text": answer}]
             })
 
-            input_tokens = result["input_tokens"]
-            output_tokens = result["output_tokens"]
-
-            total_input_tokens += input_tokens
-            total_output_tokens += output_tokens
-
-            print("\n\n------ TOKEN USAGE ------")
-            print(f"Input tokens this turn: {input_tokens}")
-            print(f"Output tokens this turn: {output_tokens}")
-            print(
-                f"Running input total: {total_input_tokens}"
-            )
-            print(
-                f"Running output total: {total_output_tokens}"
-            )
-            print(
-                f"Running total: "
-                f"{total_input_tokens + total_output_tokens}"
-            )
-            print("------------------------")
-
         except Exception as error:
 
-            # Remove failed user message so it isn't
-            # accidentally sent as part of the next turn
             messages.pop()
-
             print(f"\nError: {error}")
+
+        
 
 
 
