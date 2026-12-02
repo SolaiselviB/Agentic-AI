@@ -1,0 +1,8 @@
+From: Aisha Fischer <aisha.fischer@northstarfabrication.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:59:00 +0000
+Subject: order not shipped yet??
+
+We placed MS-10500 on Nov 28 and it still hasn't shipped. Policy says same day shipping if in stock. What is going on?
+
+Aisha Fischer

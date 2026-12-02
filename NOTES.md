@@ -41,4 +41,11 @@ Test 2: Memory after history trimming
   recorded test did not reach 40 turns.
 
 
-  
+Challenge 3 -- Structured Outputs
+
+Break It 1: SKU validation against product catalog
+- Validated GPT-extracted SKUs against the 200 products in catalog.csv.
+- Initially found 12 valid and 3 invalid SKUs out of 15 (80% validity).
+- Updated validation to use case-insensitive SKU comparison.
+- Final result: 13 valid SKUs and 2 invalid SKUs (86.67% validity).
+- Result: Identified an order number mistakenly extracted as a product SKU and a non-existent SKU.

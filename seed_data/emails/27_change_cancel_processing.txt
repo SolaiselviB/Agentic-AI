@@ -1,0 +1,9 @@
+From: Chen Petrova <chen.petrova@meridianwaterworks.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:46:00 +0000
+Subject: cancel MS-10498
+
+We ordered the wrong thing. Please cancel MS-10498 right away, and change nothing else on our account.
+Thanks,
+Chen Petrova
+Meridian Water Works

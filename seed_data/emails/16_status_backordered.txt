@@ -1,0 +1,9 @@
+From: Rahul Gonzalez <rahul.gonzalez@cedarridgechemicalco.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:19:00 +0000
+Subject: ETA on MS-10471?
+
+I got a notice that part of MS-10471 is on backorder. When will it ship? Can you ship what's available now?
+Thanks,
+Rahul Gonzalez
+Cedar Ridge Chemical Co

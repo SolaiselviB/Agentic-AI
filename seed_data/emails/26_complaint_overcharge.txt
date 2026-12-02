@@ -1,0 +1,9 @@
+From: Aisha Haddad <aisha.haddad@falconindustrialsupply.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:30:00 +0000
+Subject: Invoice MS-10213 is wrong
+
+Our AP team flagged MS-10213. Ball Valve - Carbon Steel - 1/4" (MS-VLV-0741) was billed at $20.71 each. The catalog says $18.38. Please correct and credit the difference.
+Thanks,
+Aisha Haddad
+Falcon Industrial Supply

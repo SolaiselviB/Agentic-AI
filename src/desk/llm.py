@@ -1,7 +1,8 @@
 
 import os
 import time
-
+from desk.schemas import OrderRequest
+from pydantic import ValidationError
 from dotenv import load_dotenv
 from openai import (
     OpenAI,
@@ -132,6 +133,86 @@ def ask_model(question, model=None, temperature=0.7):
 
     raise RuntimeError("Request failed.")
 
+
+
+# Challenge 3 – Structured output with validation and repair
+
+def extract_order_request(email_text, max_repairs=2):
+
+    client = get_client()
+
+    repair_feedback = None
+
+    for attempt in range(max_repairs + 1):
+
+        instructions = """
+        You are Desk, a customer-operations assistant
+        for Meridian Supply Co.
+
+        Extract the customer's information accurately.
+        Do not invent missing details.
+        Use null when information is unavailable.
+        Identify all relevant intents.
+        
+        CUSTOMER EXTRACTION RULE:
+        - The customer field must contain only the individual contact person's name.
+        - Extract the person's name from the From header or email signature.
+        - Never use the company or organization name as the customer.
+        - Never combine the person's name with the company name.
+        - If the person's name cannot be identified, use null.
+        - The company name must not be included in the customer field.
+        """
+
+        if repair_feedback:
+            instructions += f"""
+
+            Your previous response failed validation.
+
+            Validation error:
+            {repair_feedback}
+
+            Correct the response and return valid structured data.
+            """
+
+        try:
+
+            response = client.responses.parse(
+                model=MODEL,
+                instructions=instructions,
+                input=email_text,
+                text_format=OrderRequest
+            )
+
+            result = response.output_parsed
+
+            if result is None:
+                raise ValueError(
+                    "GPT did not return a parsed OrderRequest."
+                )
+
+            # Validate the parsed data again.
+            validated_result = OrderRequest.model_validate(
+                result.model_dump()
+            )
+
+            return validated_result
+
+        except (ValidationError, ValueError) as error:
+
+            repair_feedback = str(error)
+
+            if attempt == max_repairs:
+                raise ValueError(
+                    f"Extraction failed after {max_repairs} "
+                    f"repair attempts: {repair_feedback}"
+                ) from error
+
+            print(
+                f"Validation failed. "
+                f"Repair attempt {attempt + 1}/{max_repairs}..."
+            )
+
+    raise ValueError("Extraction failed.")
 
 # Challenge 2 – Streaming conversation
 

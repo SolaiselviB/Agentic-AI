@@ -1,0 +1,9 @@
+From: Rahul Lee <rahul.lee@tidewatermanufacturing.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:44:00 +0000
+Subject: MS-10468 says delivered but nothing here
+
+Tracking shows MS-10468 delivered on Nov 25 but we never received it. Our receiving dock has nothing. Please advise.
+Thanks,
+Rahul Lee
+Tidewater Manufacturing

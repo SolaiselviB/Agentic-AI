@@ -1,0 +1,9 @@
+From: Maria Iyer <maria.iyer@granitewaterworks.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:53:00 +0000
+Subject: Where is MS-10462?
+
+Hi, can you tell me where MS-10462 is and when it will arrive?
+Thanks,
+Maria Iyer
+Granite Water Works

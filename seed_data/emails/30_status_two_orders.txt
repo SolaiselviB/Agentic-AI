@@ -1,0 +1,6 @@
+From: Elena Iyer <elena.iyer@harborprocesssystems.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:58:00 +0000
+Subject: two orders
+
+Hello. Quick one: is MS-10373 complete? And what's up with MS-10490? Ours: Harbor Process Systems.

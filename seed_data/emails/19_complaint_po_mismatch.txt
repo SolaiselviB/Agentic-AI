@@ -1,0 +1,9 @@
+From: Hannah Rossi <hannah.rossi@apexwaterworks.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:43:00 +0000
+Subject: PO vs invoice discrepancy - MS-10131
+
+Invoice for MS-10131 doesn't match our PO total. We expected the unit price on MS-VLV-0653 to be $27.75. Can you review the line items and send a corrected invoice before our payment run on Friday?
+
+Regards,
+Hannah Rossi, Accounts Payable

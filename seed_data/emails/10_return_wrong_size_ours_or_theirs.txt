@@ -1,0 +1,9 @@
+From: Grace Gonzalez <grace.gonzalez@meridianmanufacturing.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:38:00 +0000
+Subject: wrong size ordered
+
+My mistake - I ordered the wrong size of temperature sensor (rtd) on MS-10465. Need to exchange for the next size up. Is there a fee?
+Thanks,
+Grace Gonzalez
+Meridian Manufacturing

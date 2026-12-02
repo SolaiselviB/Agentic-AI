@@ -1,0 +1,9 @@
+From: Olivia Iyer <olivia.iyer@keystonewaterworks.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:39:00 +0000
+Subject: pump failed
+
+The submersible pump we bought on MS-10007 has quit after a few months. Motor hums but no flow. Is it covered? Here's the model: MS-PMP-0780.
+Thanks,
+Olivia Iyer
+Keystone Water Works

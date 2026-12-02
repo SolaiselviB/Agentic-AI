@@ -1,0 +1,16 @@
+From: Aisha Fischer <aisha.fischer@northstarfabrication.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:56:00 +0000
+Subject: PO 88213 - please process
+
+Hello,
+
+Please enter the following order, PO 88213, ship ground to our Houston site:
+
+MS-VLV-0257  x 20
+MS-FIT-0449  x 40
+
+Bill to the account on file.
+Thanks,
+Aisha Fischer
+Northstar Fabrication

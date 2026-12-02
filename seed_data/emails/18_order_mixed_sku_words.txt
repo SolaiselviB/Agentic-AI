@@ -1,0 +1,15 @@
+From: Tom Gonzalez <tom.gonzalez@quarrychemicalco.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:14:00 +0000
+Subject: Order for the new line install
+
+Hello,
+
+Please quote and ship:
+- 2 x MS-PMP-0418
+- 6 of the 0-300 range stainless steel level switch (the one with 4-20mA output)
+
+Need delivery by Dec 10 if possible.
+Thanks,
+Tom Gonzalez
+Quarry Chemical Co

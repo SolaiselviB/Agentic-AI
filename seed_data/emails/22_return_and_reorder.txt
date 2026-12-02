@@ -1,0 +1,9 @@
+From: Maria Wei <maria.wei@brightwaterchemicalco.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:21:00 +0000
+Subject: return + reorder
+
+Two things. 1) Return 2 x MS-SEN-0884 from MS-10439 (didn't fit). 2) At the same time please order the right one, the next size up of the flow meter, same quantity.
+Thanks,
+Maria Wei
+Brightwater Chemical Co

@@ -1,0 +1,8 @@
+From: Elena Carter <elena.carter@ironwoodindustrialsupply.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:51:00 +0000
+Subject: sensor drifting
+
+One of the transmitters from your shipment in February is reading off by about 3%. Is that under warranty? Don't have the order number on me.
+
+Elena Carter

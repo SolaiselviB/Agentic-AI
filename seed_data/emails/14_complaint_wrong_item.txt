@@ -1,0 +1,8 @@
+From: Chen Petrova <chen.petrova@meridianwaterworks.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:35:00 +0000
+Subject: WRONG PART
+
+Received MS-10337. We ordered Union - Galvanized Steel - 1/2" but the box has something that looks like the ball valve instead. This is the second time this year. Fix it.
+
+Chen Petrova

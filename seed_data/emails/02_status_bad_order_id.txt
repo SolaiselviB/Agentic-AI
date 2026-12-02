@@ -1,0 +1,6 @@
+From: Hannah Brooks <hannah.brooks@pinnaclewaterworks.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:35:00 +0000
+Subject: order status
+
+what's the status on order 10290? think it was placed around Jul 27

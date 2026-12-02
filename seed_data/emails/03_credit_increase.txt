@@ -1,0 +1,9 @@
+From: James Rossi <james.rossi@granitechemicalco.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:53:00 +0000
+Subject: credit limit and terms
+
+We're growing and expect to spend about $300k with you next year. We currently have Net 30. What do we need to do to get Net 60 and a higher credit limit?
+
+James Rossi
+Procurement, Granite Chemical Co

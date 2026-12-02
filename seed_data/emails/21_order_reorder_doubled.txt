@@ -1,0 +1,9 @@
+From: Aisha Fischer <aisha.fischer@northstarfabrication.example.com>
+To: orders@meridianflow.example
+Date: Mon, 30 Nov 2026 09:59:00 +0000
+Subject: reorder like MS-10415
+
+Please repeat MS-10415 but double all the quantities. Ship to the same place.
+Thanks,
+Aisha Fischer
+Northstar Fabrication

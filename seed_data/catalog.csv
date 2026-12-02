@@ -1,0 +1,201 @@
+sku,name,category,unit_price,stock,specs
+MS-BRG-0145,Tapered Roller Bearing - Sealed 2RS - 50mm,Bearings,89.62,485,material=Sealed 2RS; bore=50mm; load_rating=5 kN; weight_lb=3.6
+MS-BRG-0344,Tapered Roller Bearing - Sealed 2RS - 20mm,Bearings,30.54,456,material=Sealed 2RS; bore=20mm; load_rating=12 kN; weight_lb=0.9
+MS-BRG-0392,Pillow Block Bearing - Stainless Steel - 40mm,Bearings,174.64,433,material=Stainless Steel; bore=40mm; load_rating=5 kN; weight_lb=2.7
+MS-BRG-0474,Pillow Block Bearing - Sealed 2RS - 40mm,Bearings,105.16,261,material=Sealed 2RS; bore=40mm; load_rating=12 kN; weight_lb=1.5
+MS-BRG-0521,Deep Groove Ball Bearing - Chrome Steel - 30mm,Bearings,22.26,110,material=Chrome Steel; bore=30mm; load_rating=25 kN; weight_lb=1.6
+MS-BRG-0549,Thrust Bearing - Sealed 2RS - 30mm,Bearings,41.82,169,material=Sealed 2RS; bore=30mm; load_rating=25 kN; weight_lb=1.2
+MS-BRG-0555,Tapered Roller Bearing - Stainless Steel - 40mm,Bearings,107.95,232,material=Stainless Steel; bore=40mm; load_rating=12 kN; weight_lb=2.5
+MS-BRG-0560,Tapered Roller Bearing - Stainless Steel - 30mm,Bearings,83.37,410,material=Stainless Steel; bore=30mm; load_rating=5 kN; weight_lb=1.4
+MS-BRG-0726,Thrust Bearing - Stainless Steel - 50mm,Bearings,129.60,234,material=Stainless Steel; bore=50mm; load_rating=5 kN; weight_lb=1.9
+MS-BRG-0793,Pillow Block Bearing - Stainless Steel - 20mm,Bearings,80.12,154,material=Stainless Steel; bore=20mm; load_rating=12 kN; weight_lb=0.7
+MS-BRG-0837,Tapered Roller Bearing - Chrome Steel - 30mm,Bearings,41.60,147,material=Chrome Steel; bore=30mm; load_rating=12 kN; weight_lb=1.7
+MS-BRG-0839,Pillow Block Bearing - Stainless Steel - 50mm,Bearings,226.12,0,material=Stainless Steel; bore=50mm; load_rating=12 kN; weight_lb=2.0
+MS-BRG-0867,Tapered Roller Bearing - Chrome Steel - 40mm,Bearings,54.60,545,material=Chrome Steel; bore=40mm; load_rating=12 kN; weight_lb=2.0
+MS-BRG-0871,Tapered Roller Bearing - Chrome Steel - 20mm,Bearings,24.91,249,material=Chrome Steel; bore=20mm; load_rating=25 kN; weight_lb=0.9
+MS-BRG-0903,Pillow Block Bearing - Sealed 2RS - 30mm,Bearings,67.93,516,material=Sealed 2RS; bore=30mm; load_rating=5 kN; weight_lb=1.5
+MS-CHM-0152,Isopropyl Alcohol 99% - Standard - 1 gal,Chemicals & Consumables,19.16,596,formulation=Standard; pack_size=1 gal; sds=SDS available on request; weight_lb=9.6; hazmat=Class 3 Flammable Liquid (UN1219)
+MS-CHM-0200,Penetrating Oil - Low-VOC - 5 gal,Chemicals & Consumables,60.18,532,formulation=Low-VOC; pack_size=5 gal; sds=SDS available on request; weight_lb=34.5; hazmat=Class 3 Flammable Liquid (UN1993)
+MS-CHM-0245,Thread Sealant - Low-VOC - 1 qt,Chemicals & Consumables,5.00,407,formulation=Low-VOC; pack_size=1 qt; sds=SDS available on request; weight_lb=4.2; hazmat=none
+MS-CHM-0355,Thread Sealant - Low-VOC - 5 gal,Chemicals & Consumables,40.09,56,formulation=Low-VOC; pack_size=5 gal; sds=SDS available on request; weight_lb=30.1; hazmat=none
+MS-CHM-0398,Industrial Degreaser - Standard - 1 qt,Chemicals & Consumables,11.59,0,formulation=Standard; pack_size=1 qt; sds=SDS available on request; weight_lb=3.1; hazmat=Class 3 Flammable Liquid (UN1993)
+MS-CHM-0494,Industrial Degreaser - Low-VOC - 1 qt,Chemicals & Consumables,15.92,417,formulation=Low-VOC; pack_size=1 qt; sds=SDS available on request; weight_lb=3.8; hazmat=Class 3 Flammable Liquid (UN1993)
+MS-CHM-0529,Penetrating Oil - Low-VOC - 1 qt,Chemicals & Consumables,6.38,376,formulation=Low-VOC; pack_size=1 qt; sds=SDS available on request; weight_lb=4.3; hazmat=Class 3 Flammable Liquid (UN1993)
+MS-CHM-0731,Anti-Seize Compound - Low-VOC - 1 qt,Chemicals & Consumables,9.20,568,formulation=Low-VOC; pack_size=1 qt; sds=SDS available on request; weight_lb=3.6; hazmat=none
+MS-CHM-0985,Anti-Seize Compound - Standard - 5 gal,Chemicals & Consumables,59.26,387,formulation=Standard; pack_size=5 gal; sds=SDS available on request; weight_lb=42.2; hazmat=none
+MS-CHM-0987,Cutting Oil - Low-VOC - 1 gal,Chemicals & Consumables,26.49,152,formulation=Low-VOC; pack_size=1 gal; sds=SDS available on request; weight_lb=6.7; hazmat=none
+MS-FIT-0153,"Tee - Brass - 1-1/2""",Fittings,20.09,540,"material=Brass; size=1-1/2""; pressure_rating=300 PSI; connection=BSPP; weight_lb=1.9"
+MS-FIT-0155,"Reducer - PVC - 2""",Fittings,9.52,317,"material=PVC; size=2""; pressure_rating=150 PSI; connection=Socket Weld; weight_lb=3.0"
+MS-FIT-0167,"Nipple - PVC - 1/4""",Fittings,0.77,217,"material=PVC; size=1/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=0.4"
+MS-FIT-0176,"Nipple - Brass - 1""",Fittings,5.60,570,"material=Brass; size=1""; pressure_rating=150 PSI; connection=BSPP; weight_lb=0.9"
+MS-FIT-0188,"Union - Brass - 1/2""",Fittings,11.90,303,"material=Brass; size=1/2""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=0.4"
+MS-FIT-0217,"Nipple - Galvanized Steel - 3/4""",Fittings,3.65,77,"material=Galvanized Steel; size=3/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=1.0"
+MS-FIT-0222,"Nipple - Brass - 1-1/2""",Fittings,9.74,207,"material=Brass; size=1-1/2""; pressure_rating=600 PSI; connection=NPT; weight_lb=1.9"
+MS-FIT-0253,"Flange - Stainless Steel 316 - 1/4""",Fittings,24.32,150,"material=Stainless Steel 316; size=1/4""; pressure_rating=150 PSI; connection=BSPP; weight_lb=0.3"
+MS-FIT-0256,"Coupling - Stainless Steel 316 - 3/4""",Fittings,9.38,300,"material=Stainless Steel 316; size=3/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=0.8"
+MS-FIT-0289,"Flange - PVC - 1/2""",Fittings,6.97,283,"material=PVC; size=1/2""; pressure_rating=300 PSI; connection=BSPP; weight_lb=0.6"
+MS-FIT-0355,"Tee - PVC - 1-1/2""",Fittings,7.16,0,"material=PVC; size=1-1/2""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=1.9"
+MS-FIT-0359,"Flange - Brass - 3/4""",Fittings,24.19,594,"material=Brass; size=3/4""; pressure_rating=150 PSI; connection=Socket Weld; weight_lb=0.9"
+MS-FIT-0412,"Flange - Galvanized Steel - 1/2""",Fittings,17.03,184,"material=Galvanized Steel; size=1/2""; pressure_rating=600 PSI; connection=BSPP; weight_lb=0.6"
+MS-FIT-0449,"Nipple - Galvanized Steel - 1""",Fittings,5.76,451,"material=Galvanized Steel; size=1""; pressure_rating=300 PSI; connection=NPT; weight_lb=1.4"
+MS-FIT-0511,"Union - Galvanized Steel - 2""",Fittings,48.37,333,"material=Galvanized Steel; size=2""; pressure_rating=150 PSI; connection=BSPP; weight_lb=3.2"
+MS-FIT-0527,"Elbow 90deg - Brass - 1-1/2""",Fittings,12.62,415,"material=Brass; size=1-1/2""; pressure_rating=600 PSI; connection=NPT; weight_lb=2.4"
+MS-FIT-0552,"Elbow 90deg - Brass - 1/4""",Fittings,2.38,336,"material=Brass; size=1/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=0.3"
+MS-FIT-0590,"Coupling - Brass - 1/2""",Fittings,3.16,0,"material=Brass; size=1/2""; pressure_rating=300 PSI; connection=BSPP; weight_lb=0.8"
+MS-FIT-0604,"Flange - Galvanized Steel - 2""",Fittings,67.70,515,"material=Galvanized Steel; size=2""; pressure_rating=150 PSI; connection=NPT; weight_lb=3.1"
+MS-FIT-0672,"Union - Galvanized Steel - 1/2""",Fittings,10.40,299,"material=Galvanized Steel; size=1/2""; pressure_rating=600 PSI; connection=BSPP; weight_lb=0.6"
+MS-FIT-0677,"Tee - PVC - 1/4""",Fittings,1.35,250,"material=PVC; size=1/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=0.4"
+MS-FIT-0691,"Flange - PVC - 1-1/2""",Fittings,21.25,235,"material=PVC; size=1-1/2""; pressure_rating=150 PSI; connection=BSPP; weight_lb=2.7"
+MS-FIT-0711,"Flange - Brass - 2""",Fittings,86.79,162,"material=Brass; size=2""; pressure_rating=600 PSI; connection=BSPP; weight_lb=2.8"
+MS-FIT-0721,"Union - PVC - 2""",Fittings,21.63,499,"material=PVC; size=2""; pressure_rating=150 PSI; connection=BSPP; weight_lb=3.7"
+MS-FIT-0745,"Elbow 90deg - Stainless Steel 316 - 1""",Fittings,17.74,525,"material=Stainless Steel 316; size=1""; pressure_rating=150 PSI; connection=NPT; weight_lb=1.5"
+MS-FIT-0803,"Reducer - PVC - 3/4""",Fittings,2.70,429,"material=PVC; size=3/4""; pressure_rating=600 PSI; connection=BSPP; weight_lb=0.8"
+MS-FIT-0883,"Nipple - Stainless Steel 316 - 2""",Fittings,31.22,310,"material=Stainless Steel 316; size=2""; pressure_rating=600 PSI; connection=Socket Weld; weight_lb=3.5"
+MS-FIT-0931,"Union - Brass - 3/4""",Fittings,16.77,556,"material=Brass; size=3/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=0.9"
+MS-FIT-0942,"Elbow 90deg - Galvanized Steel - 1/4""",Fittings,2.25,334,"material=Galvanized Steel; size=1/4""; pressure_rating=600 PSI; connection=NPT; weight_lb=0.5"
+MS-FIT-0983,"Reducer - Stainless Steel 316 - 1""",Fittings,22.25,425,"material=Stainless Steel 316; size=1""; pressure_rating=600 PSI; connection=BSPP; weight_lb=0.9"
+MS-FLT-0138,Cartridge Filter - Stainless Steel - 25 micron,Filtration,36.48,53,material=Stainless Steel; rating=25 micron; max_flow=50 GPM; weight_lb=1.7
+MS-FLT-0143,Bag Filter Housing - Polypropylene - 25 micron,Filtration,222.62,452,material=Polypropylene; rating=25 micron; max_flow=150 GPM; weight_lb=1.7
+MS-FLT-0145,Cartridge Filter - Polypropylene - 10 micron,Filtration,23.17,352,material=Polypropylene; rating=10 micron; max_flow=50 GPM; weight_lb=2.2
+MS-FLT-0305,Cartridge Filter - Polypropylene - 100 micron,Filtration,16.70,536,material=Polypropylene; rating=100 micron; max_flow=20 GPM; weight_lb=1.0
+MS-FLT-0307,Bag Filter Housing - Stainless Steel - 25 micron,Filtration,430.91,189,material=Stainless Steel; rating=25 micron; max_flow=50 GPM; weight_lb=1.4
+MS-FLT-0360,Air Filter Regulator - Stainless Steel - 10 micron,Filtration,146.81,307,material=Stainless Steel; rating=10 micron; max_flow=150 GPM; weight_lb=1.4
+MS-FLT-0418,Inline Strainer - Polypropylene - 50 micron,Filtration,33.11,459,material=Polypropylene; rating=50 micron; max_flow=20 GPM; weight_lb=1.1
+MS-FLT-0424,Air Filter Regulator - Stainless Steel - 25 micron,Filtration,137.47,450,material=Stainless Steel; rating=25 micron; max_flow=20 GPM; weight_lb=1.2
+MS-FLT-0508,Air Filter Regulator - Polypropylene - 50 micron,Filtration,62.44,377,material=Polypropylene; rating=50 micron; max_flow=150 GPM; weight_lb=1.3
+MS-FLT-0585,Cartridge Filter - Cellulose - 25 micron,Filtration,12.22,151,material=Cellulose; rating=25 micron; max_flow=150 GPM; weight_lb=1.7
+MS-FLT-0628,Hydraulic Filter Element - Cellulose - 50 micron,Filtration,27.59,0,material=Cellulose; rating=50 micron; max_flow=150 GPM; weight_lb=0.9
+MS-FLT-0657,Cartridge Filter - Polypropylene - 25 micron,Filtration,19.38,585,material=Polypropylene; rating=25 micron; max_flow=20 GPM; weight_lb=1.0
+MS-FLT-0872,Cartridge Filter - Stainless Steel - 50 micron,Filtration,33.33,385,material=Stainless Steel; rating=50 micron; max_flow=20 GPM; weight_lb=1.2
+MS-FLT-0911,Air Filter Regulator - Polypropylene - 10 micron,Filtration,88.13,412,material=Polypropylene; rating=10 micron; max_flow=50 GPM; weight_lb=1.4
+MS-FLT-0935,Hydraulic Filter Element - Polypropylene - 100 micron,Filtration,38.01,195,material=Polypropylene; rating=100 micron; max_flow=50 GPM; weight_lb=1.1
+MS-GSK-0120,"Mechanical Seal - Viton - 2""",Gaskets & Seals,196.98,375,"material=Viton; size=2""; temp_range=-20 to 250F; weight_lb=0.3"
+MS-GSK-0122,"O-Ring Kit - PTFE - 1""",Gaskets & Seals,34.52,541,"material=PTFE; size=1""; temp_range=-40 to 400F; weight_lb=0.2"
+MS-GSK-0144,"Flat Ring Gasket - Buna-N - 1""",Gaskets & Seals,2.49,177,"material=Buna-N; size=1""; temp_range=-60 to 500F; weight_lb=0.2"
+MS-GSK-0180,"Shaft Seal - Buna-N - 1/2""",Gaskets & Seals,7.21,362,"material=Buna-N; size=1/2""; temp_range=-60 to 500F; weight_lb=0.1"
+MS-GSK-0218,"Spiral Wound Gasket - Buna-N - 2""",Gaskets & Seals,13.61,154,"material=Buna-N; size=2""; temp_range=-20 to 250F; weight_lb=0.3"
+MS-GSK-0276,"Mechanical Seal - EPDM - 1/2""",Gaskets & Seals,35.37,82,"material=EPDM; size=1/2""; temp_range=-60 to 500F; weight_lb=0.1"
+MS-GSK-0397,"Flat Ring Gasket - EPDM - 1""",Gaskets & Seals,3.00,598,"material=EPDM; size=1""; temp_range=-60 to 500F; weight_lb=0.2"
+MS-GSK-0421,"Spiral Wound Gasket - Buna-N - 4""",Gaskets & Seals,25.78,335,"material=Buna-N; size=4""; temp_range=-60 to 500F; weight_lb=0.9"
+MS-GSK-0433,"O-Ring Kit - Buna-N - 2""",Gaskets & Seals,33.54,485,"material=Buna-N; size=2""; temp_range=-40 to 400F; weight_lb=0.4"
+MS-GSK-0515,"Spiral Wound Gasket - Viton - 2""",Gaskets & Seals,30.54,365,"material=Viton; size=2""; temp_range=-40 to 400F; weight_lb=0.4"
+MS-GSK-0528,"O-Ring Kit - PTFE - 1/2""",Gaskets & Seals,21.47,0,"material=PTFE; size=1/2""; temp_range=-40 to 400F; weight_lb=0.1"
+MS-GSK-0540,"Shaft Seal - Buna-N - 1""",Gaskets & Seals,11.93,97,"material=Buna-N; size=1""; temp_range=-60 to 500F; weight_lb=0.2"
+MS-GSK-0547,"Flat Ring Gasket - PTFE - 1/2""",Gaskets & Seals,2.65,47,"material=PTFE; size=1/2""; temp_range=-60 to 500F; weight_lb=0.1"
+MS-GSK-0571,"Flat Ring Gasket - Viton - 4""",Gaskets & Seals,19.36,492,"material=Viton; size=4""; temp_range=-20 to 250F; weight_lb=0.7"
+MS-GSK-0688,"Shaft Seal - Buna-N - 4""",Gaskets & Seals,44.45,356,"material=Buna-N; size=4""; temp_range=-20 to 250F; weight_lb=1.0"
+MS-GSK-0690,"Shaft Seal - EPDM - 1/2""",Gaskets & Seals,9.61,258,"material=EPDM; size=1/2""; temp_range=-40 to 400F; weight_lb=0.1"
+MS-GSK-0756,"Mechanical Seal - Buna-N - 1""",Gaskets & Seals,46.58,377,"material=Buna-N; size=1""; temp_range=-40 to 400F; weight_lb=0.2"
+MS-GSK-0827,"Shaft Seal - PTFE - 4""",Gaskets & Seals,82.49,58,"material=PTFE; size=4""; temp_range=-60 to 500F; weight_lb=0.9"
+MS-GSK-0860,"Spiral Wound Gasket - EPDM - 1/2""",Gaskets & Seals,5.26,576,"material=EPDM; size=1/2""; temp_range=-40 to 400F; weight_lb=0.1"
+MS-GSK-0983,"O-Ring Kit - Buna-N - 1""",Gaskets & Seals,18.44,158,"material=Buna-N; size=1""; temp_range=-60 to 500F; weight_lb=0.2"
+MS-HOS-0158,"Water Suction Hose - Rubber - 2""",Hoses,22.93,151,"material=Rubber; inner_diameter=2""; length=100 ft; max_pressure=500 PSI; weight_lb=31.1"
+MS-HOS-0181,"Hydraulic Hose - PVC - 3/4""",Hoses,6.26,481,"material=PVC; inner_diameter=3/4""; length=100 ft; max_pressure=3000 PSI; weight_lb=16.0"
+MS-HOS-0250,"Chemical Transfer Hose - PTFE-lined - 2""",Hoses,112.30,358,"material=PTFE-lined; inner_diameter=2""; length=50 ft; max_pressure=3000 PSI; weight_lb=50.1"
+MS-HOS-0275,"Water Suction Hose - Rubber - 1""",Hoses,11.81,472,"material=Rubber; inner_diameter=1""; length=25 ft; max_pressure=500 PSI; weight_lb=22.7"
+MS-HOS-0280,"Water Suction Hose - PTFE-lined - 1""",Hoses,27.89,395,"material=PTFE-lined; inner_diameter=1""; length=100 ft; max_pressure=500 PSI; weight_lb=19.4"
+MS-HOS-0285,"Water Suction Hose - PVC - 1/2""",Hoses,3.78,410,"material=PVC; inner_diameter=1/2""; length=100 ft; max_pressure=3000 PSI; weight_lb=7.1"
+MS-HOS-0351,"Hydraulic Hose - PTFE-lined - 2""",Hoses,67.69,513,"material=PTFE-lined; inner_diameter=2""; length=50 ft; max_pressure=200 PSI; weight_lb=46.2"
+MS-HOS-0401,"Water Suction Hose - PTFE-lined - 2""",Hoses,54.93,199,"material=PTFE-lined; inner_diameter=2""; length=100 ft; max_pressure=3000 PSI; weight_lb=40.8"
+MS-HOS-0468,"Air Hose - Rubber - 3/4""",Hoses,4.69,145,"material=Rubber; inner_diameter=3/4""; length=100 ft; max_pressure=3000 PSI; weight_lb=13.7"
+MS-HOS-0484,"Steam Hose - PTFE-lined - 3/4""",Hoses,46.69,39,"material=PTFE-lined; inner_diameter=3/4""; length=100 ft; max_pressure=200 PSI; weight_lb=13.3"
+MS-HOS-0492,"Air Hose - PVC - 1""",Hoses,4.32,430,"material=PVC; inner_diameter=1""; length=25 ft; max_pressure=3000 PSI; weight_lb=14.5"
+MS-HOS-0522,"Hydraulic Hose - Rubber - 2""",Hoses,28.63,518,"material=Rubber; inner_diameter=2""; length=25 ft; max_pressure=500 PSI; weight_lb=48.2"
+MS-HOS-0542,"Chemical Transfer Hose - PTFE-lined - 1""",Hoses,61.93,307,"material=PTFE-lined; inner_diameter=1""; length=50 ft; max_pressure=200 PSI; weight_lb=21.5"
+MS-HOS-0644,"Air Hose - Rubber - 1""",Hoses,6.57,236,"material=Rubber; inner_diameter=1""; length=100 ft; max_pressure=3000 PSI; weight_lb=22.9"
+MS-HOS-0680,"Steam Hose - PVC - 2""",Hoses,47.49,575,"material=PVC; inner_diameter=2""; length=50 ft; max_pressure=200 PSI; weight_lb=34.4"
+MS-HOS-0725,"Hydraulic Hose - PVC - 2""",Hoses,18.19,382,"material=PVC; inner_diameter=2""; length=100 ft; max_pressure=500 PSI; weight_lb=42.2"
+MS-HOS-0799,"Water Suction Hose - Rubber - 1/2""",Hoses,5.07,385,"material=Rubber; inner_diameter=1/2""; length=25 ft; max_pressure=500 PSI; weight_lb=6.2"
+MS-HOS-0912,"Hydraulic Hose - Rubber - 3/4""",Hoses,8.32,579,"material=Rubber; inner_diameter=3/4""; length=100 ft; max_pressure=200 PSI; weight_lb=11.2"
+MS-HOS-0916,"Air Hose - PTFE-lined - 2""",Hoses,33.17,480,"material=PTFE-lined; inner_diameter=2""; length=50 ft; max_pressure=3000 PSI; weight_lb=48.1"
+MS-HOS-0992,"Air Hose - Rubber - 2""",Hoses,13.30,43,"material=Rubber; inner_diameter=2""; length=50 ft; max_pressure=200 PSI; weight_lb=32.9"
+MS-PMP-0126,Gear Pump - Stainless Steel 304 - 2 HP,Pumps,1705.80,79,material=Stainless Steel 304; power=2 HP; flow_rate=25 GPM; voltage=460V 3-phase; weight_lb=106.0
+MS-PMP-0148,Diaphragm Pump - Cast Iron - 5 HP,Pumps,2114.40,254,material=Cast Iron; power=5 HP; flow_rate=10 GPM; voltage=115V; weight_lb=160.7
+MS-PMP-0187,Submersible Pump - Polypropylene - 1/2 HP,Pumps,242.33,535,material=Polypropylene; power=1/2 HP; flow_rate=25 GPM; voltage=115V; weight_lb=41.0
+MS-PMP-0196,Centrifugal Pump - Polypropylene - 1/2 HP,Pumps,254.22,548,material=Polypropylene; power=1/2 HP; flow_rate=60 GPM; voltage=230V; weight_lb=55.7
+MS-PMP-0251,Centrifugal Pump - Cast Iron - 1 HP,Pumps,521.23,521,material=Cast Iron; power=1 HP; flow_rate=120 GPM; voltage=115V; weight_lb=63.9
+MS-PMP-0304,Centrifugal Pump - Polypropylene - 5 HP,Pumps,1329.90,270,material=Polypropylene; power=5 HP; flow_rate=60 GPM; voltage=460V 3-phase; weight_lb=245.2
+MS-PMP-0331,Submersible Pump - Polypropylene - 1 HP,Pumps,370.29,455,material=Polypropylene; power=1 HP; flow_rate=60 GPM; voltage=115V; weight_lb=48.3
+MS-PMP-0341,Submersible Pump - Stainless Steel 304 - 1 HP,Pumps,804.69,558,material=Stainless Steel 304; power=1 HP; flow_rate=25 GPM; voltage=115V; weight_lb=48.4
+MS-PMP-0391,Gear Pump - Stainless Steel 304 - 5 HP,Pumps,3356.00,224,material=Stainless Steel 304; power=5 HP; flow_rate=120 GPM; voltage=230V; weight_lb=149.0
+MS-PMP-0418,Gear Pump - Stainless Steel 304 - 1/2 HP,Pumps,688.66,216,material=Stainless Steel 304; power=1/2 HP; flow_rate=120 GPM; voltage=460V 3-phase; weight_lb=51.3
+MS-PMP-0444,Gear Pump - Cast Iron - 1/2 HP,Pumps,407.12,0,material=Cast Iron; power=1/2 HP; flow_rate=120 GPM; voltage=230V; weight_lb=52.7
+MS-PMP-0628,Gear Pump - Cast Iron - 2 HP,Pumps,909.89,404,material=Cast Iron; power=2 HP; flow_rate=120 GPM; voltage=460V 3-phase; weight_lb=134.9
+MS-PMP-0735,Centrifugal Pump - Cast Iron - 5 HP,Pumps,1663.36,230,material=Cast Iron; power=5 HP; flow_rate=60 GPM; voltage=230V; weight_lb=208.4
+MS-PMP-0749,Diaphragm Pump - Cast Iron - 2 HP,Pumps,1063.55,419,material=Cast Iron; power=2 HP; flow_rate=120 GPM; voltage=115V; weight_lb=125.5
+MS-PMP-0775,Submersible Pump - Cast Iron - 2 HP,Pumps,811.99,408,material=Cast Iron; power=2 HP; flow_rate=10 GPM; voltage=115V; weight_lb=115.9
+MS-PMP-0780,Submersible Pump - Stainless Steel 304 - 2 HP,Pumps,1388.20,477,material=Stainless Steel 304; power=2 HP; flow_rate=60 GPM; voltage=230V; weight_lb=86.0
+MS-PMP-0789,Submersible Pump - Stainless Steel 304 - 1/2 HP,Pumps,507.58,350,material=Stainless Steel 304; power=1/2 HP; flow_rate=120 GPM; voltage=230V; weight_lb=49.3
+MS-PMP-0870,Gear Pump - Cast Iron - 1 HP,Pumps,632.52,263,material=Cast Iron; power=1 HP; flow_rate=120 GPM; voltage=115V; weight_lb=82.2
+MS-PMP-0926,Diaphragm Pump - Stainless Steel 304 - 2 HP,Pumps,1995.25,0,material=Stainless Steel 304; power=2 HP; flow_rate=25 GPM; voltage=460V 3-phase; weight_lb=142.1
+MS-PMP-0939,Centrifugal Pump - Stainless Steel 304 - 1 HP,Pumps,857.99,46,material=Stainless Steel 304; power=1 HP; flow_rate=25 GPM; voltage=115V; weight_lb=78.6
+MS-SAF-0176,Lockout Tagout Kit - Standard - L,Safety Equipment,49.38,569,grade=Standard; size=L; standard=ANSI Z87.1; weight_lb=0.3
+MS-SAF-0229,Safety Goggles - Standard - L,Safety Equipment,9.39,519,grade=Standard; size=L; standard=ANSI Z87.1; weight_lb=0.4
+MS-SAF-0425,Face Shield - Heavy Duty - One Size,Safety Equipment,28.64,316,grade=Heavy Duty; size=One Size; standard=ANSI Z89.1; weight_lb=0.2
+MS-SAF-0520,Hard Hat - Standard - S,Safety Equipment,20.32,536,grade=Standard; size=S; standard=ANSI Z87.1; weight_lb=0.4
+MS-SAF-0561,Respirator Cartridge - Standard - M,Safety Equipment,23.04,569,grade=Standard; size=M; standard=EN 388; weight_lb=0.3
+MS-SAF-0578,Ear Muffs - Standard - One Size,Safety Equipment,20.34,519,grade=Standard; size=One Size; standard=EN 388; weight_lb=0.3
+MS-SAF-0689,Respirator Cartridge - Standard - L,Safety Equipment,25.70,350,grade=Standard; size=L; standard=EN 388; weight_lb=0.4
+MS-SAF-0758,Chemical-Resistant Gloves - Standard - M,Safety Equipment,12.97,88,grade=Standard; size=M; standard=EN 388; weight_lb=0.2
+MS-SAF-0888,Chemical-Resistant Gloves - Standard - L,Safety Equipment,14.61,220,grade=Standard; size=L; standard=ANSI Z89.1; weight_lb=0.4
+MS-SAF-0944,Lockout Tagout Kit - Standard - S,Safety Equipment,48.91,0,grade=Standard; size=S; standard=EN 388; weight_lb=0.4
+MS-SEN-0103,Level Switch - Polycarbonate - 0-1000 range,Sensors & Instrumentation,132.85,117,housing=Polycarbonate; range=0-1000 range; output=4-20mA; ip_rating=IP65; weight_lb=1.4
+MS-SEN-0171,Flow Meter - Stainless Steel - 0-100 range,Sensors & Instrumentation,490.70,248,housing=Stainless Steel; range=0-100 range; output=4-20mA; ip_rating=IP65; weight_lb=0.9
+MS-SEN-0234,Pressure Transmitter - Aluminum - 0-1000 range,Sensors & Instrumentation,202.12,436,housing=Aluminum; range=0-1000 range; output=Modbus RTU; ip_rating=IP65; weight_lb=1.3
+MS-SEN-0249,Proximity Sensor - Stainless Steel - 0-1000 range,Sensors & Instrumentation,94.14,530,housing=Stainless Steel; range=0-1000 range; output=0-10V; ip_rating=IP68; weight_lb=1.3
+MS-SEN-0252,Temperature Sensor (RTD) - Stainless Steel - 0-300 range,Sensors & Instrumentation,136.44,538,housing=Stainless Steel; range=0-300 range; output=Modbus RTU; ip_rating=IP65; weight_lb=0.9
+MS-SEN-0313,Pressure Transmitter - Stainless Steel - 0-1000 range,Sensors & Instrumentation,273.34,416,housing=Stainless Steel; range=0-1000 range; output=4-20mA; ip_rating=IP67; weight_lb=1.2
+MS-SEN-0322,Flow Meter - Polycarbonate - 0-300 range,Sensors & Instrumentation,377.20,87,housing=Polycarbonate; range=0-300 range; output=4-20mA; ip_rating=IP65; weight_lb=0.9
+MS-SEN-0339,Proximity Sensor - Aluminum - 0-100 range,Sensors & Instrumentation,42.31,566,housing=Aluminum; range=0-100 range; output=0-10V; ip_rating=IP68; weight_lb=1.0
+MS-SEN-0384,Pressure Transmitter - Stainless Steel - 0-100 range,Sensors & Instrumentation,196.96,445,housing=Stainless Steel; range=0-100 range; output=Modbus RTU; ip_rating=IP65; weight_lb=0.6
+MS-SEN-0437,Temperature Sensor (RTD) - Aluminum - 0-300 range,Sensors & Instrumentation,107.76,569,housing=Aluminum; range=0-300 range; output=4-20mA; ip_rating=IP67; weight_lb=1.2
+MS-SEN-0668,Proximity Sensor - Polycarbonate - 0-300 range,Sensors & Instrumentation,42.87,352,housing=Polycarbonate; range=0-300 range; output=0-10V; ip_rating=IP67; weight_lb=1.2
+MS-SEN-0701,Level Switch - Stainless Steel - 0-100 range,Sensors & Instrumentation,159.66,325,housing=Stainless Steel; range=0-100 range; output=0-10V; ip_rating=IP65; weight_lb=0.9
+MS-SEN-0711,Temperature Sensor (RTD) - Polycarbonate - 0-300 range,Sensors & Instrumentation,84.04,98,housing=Polycarbonate; range=0-300 range; output=4-20mA; ip_rating=IP67; weight_lb=1.2
+MS-SEN-0884,Flow Meter - Stainless Steel - 0-1000 range,Sensors & Instrumentation,746.49,138,housing=Stainless Steel; range=0-1000 range; output=Modbus RTU; ip_rating=IP68; weight_lb=1.3
+MS-SEN-0893,Pressure Transmitter - Aluminum - 0-300 range,Sensors & Instrumentation,169.66,425,housing=Aluminum; range=0-300 range; output=Modbus RTU; ip_rating=IP67; weight_lb=0.9
+MS-SEN-0908,Temperature Sensor (RTD) - Aluminum - 0-100 range,Sensors & Instrumentation,90.01,299,housing=Aluminum; range=0-100 range; output=0-10V; ip_rating=IP65; weight_lb=0.9
+MS-SEN-0933,Level Switch - Stainless Steel - 0-300 range,Sensors & Instrumentation,187.10,498,housing=Stainless Steel; range=0-300 range; output=4-20mA; ip_rating=IP67; weight_lb=0.8
+MS-SEN-0950,Flow Meter - Stainless Steel - 0-300 range,Sensors & Instrumentation,673.68,290,housing=Stainless Steel; range=0-300 range; output=0-10V; ip_rating=IP68; weight_lb=1.1
+MS-SEN-0980,Temperature Sensor (RTD) - Polycarbonate - 0-1000 range,Sensors & Instrumentation,109.74,575,housing=Polycarbonate; range=0-1000 range; output=Modbus RTU; ip_rating=IP68; weight_lb=0.9
+MS-SEN-0991,Flow Meter - Aluminum - 0-100 range,Sensors & Instrumentation,365.86,321,housing=Aluminum; range=0-100 range; output=0-10V; ip_rating=IP65; weight_lb=1.1
+MS-VLV-0101,"Gate Valve - PVC - 2""",Valves,84.38,502,"material=PVC; size=2""; pressure_rating=300 PSI; connection=BSPP; weight_lb=8.6"
+MS-VLV-0104,"Globe Valve - PVC - 1/4""",Valves,14.77,174,"material=PVC; size=1/4""; pressure_rating=1000 PSI; connection=BSPP; weight_lb=0.8"
+MS-VLV-0120,"Butterfly Valve - Carbon Steel - 3/4""",Valves,116.69,210,"material=Carbon Steel; size=3/4""; pressure_rating=1000 PSI; connection=Flanged; weight_lb=2.5"
+MS-VLV-0160,"Check Valve - Brass - 1""",Valves,55.45,128,"material=Brass; size=1""; pressure_rating=150 PSI; connection=Flanged; weight_lb=2.6"
+MS-VLV-0200,"Check Valve - PVC - 1/4""",Valves,7.76,230,"material=PVC; size=1/4""; pressure_rating=150 PSI; connection=BSPP; weight_lb=0.6"
+MS-VLV-0209,"Globe Valve - Carbon Steel - 3/4""",Valves,81.31,0,"material=Carbon Steel; size=3/4""; pressure_rating=300 PSI; connection=Flanged; weight_lb=2.0"
+MS-VLV-0215,"Butterfly Valve - Stainless Steel 316 - 1/4""",Valves,77.64,140,"material=Stainless Steel 316; size=1/4""; pressure_rating=1000 PSI; connection=BSPP; weight_lb=1.1"
+MS-VLV-0257,"Check Valve - PVC - 1-1/2""",Valves,46.84,199,"material=PVC; size=1-1/2""; pressure_rating=1000 PSI; connection=Flanged; weight_lb=3.7"
+MS-VLV-0262,"Solenoid Valve - Carbon Steel - 1/2""",Valves,96.31,60,"material=Carbon Steel; size=1/2""; pressure_rating=150 PSI; connection=NPT; weight_lb=1.8"
+MS-VLV-0266,"Gate Valve - PVC - 1""",Valves,34.45,116,"material=PVC; size=1""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=2.6"
+MS-VLV-0283,"Solenoid Valve - Stainless Steel 316 - 2""",Valves,667.95,478,"material=Stainless Steel 316; size=2""; pressure_rating=150 PSI; connection=Socket Weld; weight_lb=5.9"
+MS-VLV-0304,"Check Valve - Carbon Steel - 1/4""",Valves,22.92,105,"material=Carbon Steel; size=1/4""; pressure_rating=150 PSI; connection=NPT; weight_lb=0.7"
+MS-VLV-0346,"Check Valve - Carbon Steel - 1/2""",Valves,38.88,175,"material=Carbon Steel; size=1/2""; pressure_rating=1000 PSI; connection=BSPP; weight_lb=1.5"
+MS-VLV-0347,"Gate Valve - Carbon Steel - 1/4""",Valves,28.89,173,"material=Carbon Steel; size=1/4""; pressure_rating=1000 PSI; connection=Flanged; weight_lb=0.9"
+MS-VLV-0370,"Globe Valve - Stainless Steel 316 - 3/4""",Valves,150.75,297,"material=Stainless Steel 316; size=3/4""; pressure_rating=1000 PSI; connection=BSPP; weight_lb=2.1"
+MS-VLV-0406,"Gate Valve - Stainless Steel 316 - 1/4""",Valves,41.91,64,"material=Stainless Steel 316; size=1/4""; pressure_rating=150 PSI; connection=Flanged; weight_lb=1.0"
+MS-VLV-0415,"Globe Valve - PVC - 1-1/2""",Valves,71.36,519,"material=PVC; size=1-1/2""; pressure_rating=300 PSI; connection=NPT; weight_lb=6.4"
+MS-VLV-0432,"Butterfly Valve - Brass - 1/4""",Valves,38.65,195,"material=Brass; size=1/4""; pressure_rating=150 PSI; connection=BSPP; weight_lb=0.7"
+MS-VLV-0472,"Butterfly Valve - PVC - 3/4""",Valves,41.35,588,"material=PVC; size=3/4""; pressure_rating=150 PSI; connection=NPT; weight_lb=1.8"
+MS-VLV-0483,"Gate Valve - PVC - 3/4""",Valves,24.18,540,"material=PVC; size=3/4""; pressure_rating=600 PSI; connection=BSPP; weight_lb=1.9"
+MS-VLV-0565,"Globe Valve - Stainless Steel 316 - 1/2""",Valves,103.54,276,"material=Stainless Steel 316; size=1/2""; pressure_rating=600 PSI; connection=Socket Weld; weight_lb=1.5"
+MS-VLV-0601,"Ball Valve - Brass - 1/2""",Valves,21.35,79,"material=Brass; size=1/2""; pressure_rating=150 PSI; connection=NPT; weight_lb=1.1"
+MS-VLV-0613,"Butterfly Valve - Brass - 3/4""",Valves,84.51,140,"material=Brass; size=3/4""; pressure_rating=150 PSI; connection=BSPP; weight_lb=2.8"
+MS-VLV-0620,"Solenoid Valve - Brass - 1/4""",Valves,44.06,561,"material=Brass; size=1/4""; pressure_rating=150 PSI; connection=Flanged; weight_lb=1.1"
+MS-VLV-0644,"Gate Valve - Stainless Steel 316 - 3/4""",Valves,110.01,142,"material=Stainless Steel 316; size=3/4""; pressure_rating=150 PSI; connection=BSPP; weight_lb=1.9"
+MS-VLV-0653,"Globe Valve - Brass - 1/4""",Valves,27.75,356,"material=Brass; size=1/4""; pressure_rating=600 PSI; connection=Socket Weld; weight_lb=0.8"
+MS-VLV-0681,"Globe Valve - PVC - 1/2""",Valves,23.04,57,"material=PVC; size=1/2""; pressure_rating=1000 PSI; connection=Flanged; weight_lb=1.1"
+MS-VLV-0714,"Solenoid Valve - Stainless Steel 316 - 1/4""",Valves,87.61,138,"material=Stainless Steel 316; size=1/4""; pressure_rating=600 PSI; connection=BSPP; weight_lb=1.0"
+MS-VLV-0724,"Solenoid Valve - Carbon Steel - 2""",Valves,455.68,442,"material=Carbon Steel; size=2""; pressure_rating=150 PSI; connection=NPT; weight_lb=7.4"
+MS-VLV-0741,"Ball Valve - Carbon Steel - 1/4""",Valves,18.38,157,"material=Carbon Steel; size=1/4""; pressure_rating=600 PSI; connection=BSPP; weight_lb=1.0"
+MS-VLV-0755,"Globe Valve - Brass - 1/2""",Valves,47.46,0,"material=Brass; size=1/2""; pressure_rating=150 PSI; connection=Flanged; weight_lb=1.4"
+MS-VLV-0837,"Solenoid Valve - Stainless Steel 316 - 1-1/2""",Valves,480.62,110,"material=Stainless Steel 316; size=1-1/2""; pressure_rating=1000 PSI; connection=BSPP; weight_lb=4.5"
+MS-VLV-0840,"Check Valve - Stainless Steel 316 - 3/4""",Valves,87.93,171,"material=Stainless Steel 316; size=3/4""; pressure_rating=300 PSI; connection=Socket Weld; weight_lb=2.9"
+MS-VLV-0881,"Globe Valve - Stainless Steel 316 - 1/4""",Valves,55.88,345,"material=Stainless Steel 316; size=1/4""; pressure_rating=1000 PSI; connection=BSPP; weight_lb=1.1"
+MS-VLV-0898,"Butterfly Valve - Stainless Steel 316 - 1""",Valves,242.60,115,"material=Stainless Steel 316; size=1""; pressure_rating=150 PSI; connection=Socket Weld; weight_lb=2.9"
+MS-VLV-0927,"Ball Valve - PVC - 1-1/2""",Valves,33.64,476,"material=PVC; size=1-1/2""; pressure_rating=300 PSI; connection=BSPP; weight_lb=4.5"
+MS-VLV-0952,"Check Valve - PVC - 2""",Valves,58.20,341,"material=PVC; size=2""; pressure_rating=150 PSI; connection=Flanged; weight_lb=6.0"
+MS-VLV-0962,"Check Valve - PVC - 1/2""",Valves,13.67,554,"material=PVC; size=1/2""; pressure_rating=150 PSI; connection=NPT; weight_lb=1.4"
+MS-VLV-0992,"Check Valve - Carbon Steel - 2""",Valves,173.68,599,"material=Carbon Steel; size=2""; pressure_rating=600 PSI; connection=NPT; weight_lb=9.3"
+MS-VLV-0997,"Check Valve - PVC - 1""",Valves,26.25,326,"material=PVC; size=1""; pressure_rating=150 PSI; connection=Socket Weld; weight_lb=3.0"

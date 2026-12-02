@@ -1,0 +1,9 @@
+From: Elena Rossi <elena.rossi@keystonechemicalco.example.com>
+To: orders@meridianflow.example
+Date: Tue, 01 Dec 2026 09:26:00 +0000
+Subject: Pricing on 250 units
+
+Can you quote 250 x MS-GSK-0827? We will do this quantity quarterly. What discount do we get at that volume?
+Thanks,
+Elena Rossi
+Keystone Chemical Co
