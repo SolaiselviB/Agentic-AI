@@ -1,0 +1,23 @@
+To: luis.nair@apexprocesssystems.example.com
+Subject: An apology for Apex Process Systems’ delivery wait times
+
+Hi Luis,
+
+I’m sorry for the time Apex Process Systems had to wait for the orders listed below. We appreciate your business and recognize that waiting for supplies can make planning harder.
+
+Our records show these elapsed calendar days from order placement to delivery:
+• MS-10039 — 10 days
+• MS-10043 — 7 days
+• MS-10088 — 6 days
+• MS-10173 — 6 days
+• MS-10254 — 9 days
+• MS-10287 — 11 days
+• MS-10305 — 6 days
+• MS-10361 — 9 days
+• MS-10396 — 7 days
+• MS-10467 — 8 days
+
+If any of these deliveries caused a particular issue for your team, please let us know which order was affected so we can look into it. If you have a time-sensitive order coming up, we can also help you check availability and review shipping options before you place it.
+
+Thank you,
+Meridian Supply Co. Customer Operations

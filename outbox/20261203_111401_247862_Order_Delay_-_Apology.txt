@@ -1,0 +1,4 @@
+To: luis.nair@apexprocesssystems.example.com
+Subject: Order Delay - Apology
+
+We apologize for the delay in delivering your order. Thank you for your patience.

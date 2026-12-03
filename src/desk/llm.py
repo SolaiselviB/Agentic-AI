@@ -516,3 +516,188 @@ def ask_with_tools(question: str) -> str:
     )
 
     return final_response.output_text or "I couldn't generate a final answer."
+
+
+
+def run_agent(
+    question: str,
+    max_steps: int = 80,
+    max_tokens: int = 50000,
+    timeout_seconds: int = 120,
+) -> str:
+    
+    from desk.tools import TOOL_SCHEMAS, execute_tool
+    """Run a multi-step agent using the GPT Responses API."""
+
+    start_time = time.monotonic()
+    total_tokens = 0
+    seen_calls = set()
+    trace_step = 0
+    attempted_actions = []
+    completed_actions = []
+
+    def stop_report(reason: str) -> str:
+        attempted = ", ".join(attempted_actions) or "None"
+        completed = ", ".join(completed_actions) or "None"
+
+        return (
+            f"Agent stopped: {reason}\n\n"
+            f"Actions attempted: {attempted}\n"
+            f"Actions completed: {completed}\n"
+            f"Total tool steps executed: {trace_step}\n"
+            f"Some requested actions may remain incomplete."
+        )
+        
+    client = get_client()
+
+    instructions = SYSTEM_PROMPT + """
+
+    You are an autonomous customer-operations agent.
+
+    TOOL RULES:
+    1. Complete every action explicitly requested by the user.
+    2. Do not stop after retrieving information if more requested
+       actions remain.
+    3. For order-related tasks, retrieve all relevant orders first.
+    4. For every relevant order, collect all ordered SKUs.
+        Combine them into one list of unique SKUs across all relevant orders.
+        Call check_stock_bulk once with that complete list.
+        Do not call check_stock individually when check_stock_bulk is available.
+        Report the stock result for every unique SKU.
+    5. Search the relevant company policies using search_policies once.
+        Review the retrieved policy information carefully.
+        Reuse the retrieved policy results throughout the task.
+        Do not call search_policies again unless the first result is
+        empty or clearly does not cover the required policy question.
+        Never invent policy rules, refund eligibility, or compensation.
+        Do not treat delivery taking more than five days as proof
+        of a policy violation.
+        The Damaged, Missing & Incorrect Shipments policy states
+        that late delivery alone does not entitle customers to
+        a freight refund.
+        Do not promise refunds, credits, or compensation unless
+        an applicable policy explicitly supports them.
+        Mention relevant policy findings in the final report.
+    6. Use customer contact details returned by search_orders.
+    7. If the user requests email drafts, call draft_email for
+       each requested recipient. Do not merely offer to draft them.
+    8. Never send emails. draft_email only saves drafts.
+    9. Do not invent order details, stock quantities, email
+       addresses, or policy clauses.
+    10. If a requested action cannot be completed, explain exactly
+        what is missing and what remains unfinished.
+    11. Before responding, verify that every requested action
+        has been attempted.
+    12. Provide a final summary of completed and incomplete actions.
+    """
+
+    response = client.responses.create(
+        model=MODEL,
+        instructions=instructions,
+        input=question,
+        tools=TOOL_SCHEMAS,
+    )
+
+    while True:
+
+        # Track token usage
+        usage = response.usage
+        if usage:
+            total_tokens += (
+                usage.input_tokens + usage.output_tokens
+            )
+
+        # Stop if the token budget is exceeded
+        if total_tokens >= max_tokens:
+            return stop_report(
+                f"token budget reached ({total_tokens}/{max_tokens})"
+            )
+
+        # Stop if the overall time limit is exceeded
+        elapsed = time.monotonic() - start_time
+        if elapsed >= timeout_seconds:
+            return stop_report(
+                f"time limit reached ({elapsed:.1f}/{timeout_seconds} seconds)"
+            )
+
+        tool_calls = [
+            item for item in response.output
+            if item.type == "function_call"
+        ]
+
+        # No more tool calls means GPT has finished
+        if not tool_calls:
+            return (
+                response.output_text
+                or "The agent finished without a final text response."
+            )
+
+
+        # Stop before executing tools beyond the step limit
+        if trace_step + len(tool_calls) > max_steps:
+             return stop_report(
+                f"maximum tool steps reached ({max_steps})"
+            )
+
+        tool_outputs = []
+
+        for call in tool_calls:
+
+            # Detect repeated tool calls with identical arguments
+            call_key = (
+                call.name,
+                json.dumps(
+                    json.loads(call.arguments),
+                    sort_keys=True,
+                ),
+            )
+
+            if call_key in seen_calls:
+                print(
+                    f"\n[AGENT STOP] Repeated tool call detected: "
+                    f"{call.name} {call.arguments}"
+                )   
+                return stop_report(
+                    f"repeated tool call detected: {call.name} {call.arguments}"
+                )
+
+            seen_calls.add(call_key)
+
+            trace_step += 1
+
+            attempted_actions.append(call.name)
+            # Execute the requested tool
+            result = execute_tool(call.name, call.arguments)
+
+            if isinstance(result, dict) and result.get("ok") is True:
+                completed_actions.append(call.name)
+
+            result_text = json.dumps(result, default=str)
+
+            # Readable execution trace
+            print(f"\n[AGENT STEP {trace_step}]")
+            print(f"Tool: {call.name}")
+            print(f"Arguments: {call.arguments}")
+            print(f"Result size: {len(result_text)} characters")
+            print(f"Tokens used so far: {total_tokens}")
+
+            tool_outputs.append({
+                "type": "function_call_output",
+                "call_id": call.call_id,
+                "output": result_text,
+            })
+
+            # Check the overall time limit between tool executions
+            if time.monotonic() - start_time >= timeout_seconds:
+                return stop_report(
+                   "time limit reached between tool executions"
+                )
+
+        # Give tool results back to GPT for its next decision
+        response = client.responses.create(
+            model=MODEL,
+            previous_response_id=response.id,
+            instructions=instructions,
+            input=tool_outputs,
+            tools=TOOL_SCHEMAS,
+        )

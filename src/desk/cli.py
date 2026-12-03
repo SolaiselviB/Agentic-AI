@@ -135,9 +135,7 @@
 
 
 import argparse
-
-
-from desk.llm import ask_with_tools
+from desk.llm import run_agent
 from desk.chat import start_chat
 from desk.llm import ask_model
 from desk.retrieval import retrieve_chunks
@@ -181,7 +179,7 @@ def main():
     if args.command == "ask":
 
         try:
-            answer = ask_with_tools(args.question)
+            answer = run_agent(args.question)
 
             print("\nDesk:")
             print(answer)

@@ -49,8 +49,6 @@
 
 # Challenge 4 -- Naive RAG
 
-## **Challenge 4 – Break It**
-
 1. **Exact SKU lookup:** Retrieved the correct product details.
    ```
    Product: Check Valve - PVC - 1/4"
@@ -116,3 +114,25 @@ Find every Apex Industries order delayed more than five days, check stock for it
 3. Later operations depend on results from earlier operations.
 
 Tool calling gives an LLM access to functions, but it does not automatically make it an autonomous agent. Multi-step tasks need an agent loop that repeatedly observes tool results, decides the next action, and continues until the task is complete.
+
+
+# Challenge 7 – The Agent Loop
+
+## 1. IDE Assistant Integration
+
+- Desk's Python tools are currently tied to the Desk application.
+- Copilot cannot call them directly without an integration interface.
+- A reusable protocol such as MCP can make the tools accessible to different clients. 
+
+## 2. Third-Party Capability
+
+- Each third-party system requires custom connection and integration logic.
+- Adding more systems increases code duplication and maintenance effort.
+
+## 3. Five Agents and Ten Systems
+
+5 agents × 10 systems = 50 direct integrations
+
+- Each agent may need separate integration logic for every system.
+- Tool schemas, authentication, and error handling may be duplicated.
+- Maintaining 50 connections becomes difficult as systems change.

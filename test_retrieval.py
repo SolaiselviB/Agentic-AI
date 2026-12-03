@@ -8,5 +8,7 @@ for result in results:
     print(
         result["source"],
         "| chunk", result["chunk_index"],
-        "| similarity", round(result["similarity"], 4)
+        "| BM25 score", result["bm25_score"],
+        "| RRF score", result["rrf_score"],
+        "| rerank position", result["rerank_position"]
     )
