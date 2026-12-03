@@ -99,3 +99,20 @@
 - Output: Desk explained cancellation conditions but did not execute the action.
 - Learning: RAG can retrieve policies but needs database access and action tools to perform operations.
 
+
+### Challenge 6 – Tool Calling
+
+Find every Apex Industries order delayed more than five days, check stock for its items, and draft an apology using the relevant policy.
+
+**Observed result:**
+- Desk retrieved the Backorders & Cancellations Policy (POL-ORD-02).
+- It identified the automatic backorder notification and estimated ship-date clause.
+- It drafted a suggested apology.
+- It did not retrieve Apex Industries orders or check their inventory.
+
+**Why it failed:**
+1. No customer-based order-listing tool exists.
+2. The current implementation supports only one round of tool calls.
+3. Later operations depend on results from earlier operations.
+
+Tool calling gives an LLM access to functions, but it does not automatically make it an autonomous agent. Multi-step tasks need an agent loop that repeatedly observes tool results, decides the next action, and continues until the task is complete.

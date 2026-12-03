@@ -1,3 +1,4 @@
+import re
 import json
 import os
 import time
@@ -68,7 +69,21 @@ def ask_model(question, model=None, temperature=0.7):
 
             response = client.responses.create(
                 model=selected_model,
-                instructions=SYSTEM_PROMPT,
+                instructions=SYSTEM_PROMPT  + """
+
+                    TOOL USAGE RULES:
+
+                    1. For numerical questions, use the calculate tool.
+                    2. Preserve every number and quantity exactly as stated by the user.
+                    3. Never invent, replace, or assume prices, quantities, or percentages.
+                    4. Do not introduce additional multipliers or discounts.
+                    5. For a percentage discount:
+                    - Original total = quantity * unit price
+                    - Discount = original total * (percentage / 100)
+                    - Final total = original total - discount
+                    6. Use only values explicitly provided or retrieved from tools.
+                    7. Present the calculator's returned result without changing it.
+                    """,
                 input=question
             )
 
@@ -416,3 +431,88 @@ def stream_response(messages):
         "input_tokens": input_tokens,
         "output_tokens": output_tokens
     }
+
+
+
+
+def ask_with_tools(question: str) -> str:
+    """Answer a question using one round of model-requested tool calls."""
+
+    from desk.tools import TOOL_SCHEMAS, execute_tool
+
+    client = get_client()
+
+    response = client.responses.create(
+        model=MODEL,
+        instructions=SYSTEM_PROMPT,
+        input=question,
+        tools=TOOL_SCHEMAS,
+    )
+
+    tool_calls = [
+        item for item in response.output
+        if item.type == "function_call"
+    ]
+
+    if not tool_calls:
+        return response.output_text or "I couldn't generate an answer."
+
+    tool_outputs = []
+
+    for call in tool_calls:
+        result = None
+
+        if call.name == "calculate":
+            try:
+                arguments = json.loads(call.arguments)
+                expression = arguments.get("expression", "")
+
+                currency_values = re.findall(
+                    r"[$₹]\s*([\d,]+(?:\.\d+)?)",
+                    question
+                )
+
+                missing_values = [
+                    value.replace(",", "")
+                    for value in currency_values
+                    if value.replace(",", "") not in expression.replace(",", "")
+                ]
+
+                if missing_values:
+                    result = {
+                        "ok": False,
+                        "error": {
+                            "type": "MissingInput",
+                            "message": (
+                                f"Calculator omitted user-provided amounts: "
+                                f"{missing_values}. Do not guess the result."
+                            )
+                        }
+                    }
+
+            except (json.JSONDecodeError, AttributeError):
+                pass
+
+        if result is None:
+            result = execute_tool(call.name, call.arguments)
+
+        tool_outputs.append({
+            "type": "function_call_output",
+            "call_id": call.call_id,
+            "output": json.dumps(result),
+        })
+
+    final_response = client.responses.create(
+        model=MODEL,
+        instructions=SYSTEM_PROMPT + """
+
+        Use the returned tool results to answer.
+        Never invent or alter tool results.
+        If a tool reports an error or missing input,
+        explain that clearly and do not guess a numerical answer.
+        Do not request additional tools.
+        """,
+        input=list(response.output) + tool_outputs,
+    )
+
+    return final_response.output_text or "I couldn't generate a final answer."

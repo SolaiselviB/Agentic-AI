@@ -136,8 +136,10 @@
 
 import argparse
 
-from desk.llm import ask_model
+
+from desk.llm import ask_with_tools
 from desk.chat import start_chat
+from desk.llm import ask_model
 from desk.retrieval import retrieve_chunks
 from desk.generation import generate_answer
 
@@ -179,23 +181,7 @@ def main():
     if args.command == "ask":
 
         try:
-            # 1. Retrieve relevant document chunks
-            chunks = retrieve_chunks(args.question, top_k=4)
-
-            # 2. Display retrieved chunks when debug is enabled
-            if args.debug:
-                print("\n===== RETRIEVED CHUNKS =====")
-
-                for chunk in chunks:
-                    print(f"\nSource: {chunk['source']}")
-                    print(f"Citation: {chunk['citation']}")
-                    print(f"Similarity: {chunk['similarity']:.4f}")
-                    print(f"Content:\n{chunk['content']}")
-
-                print("\n============================")
-
-            # 3. Generate an answer using retrieved context
-            answer = generate_answer(args.question, chunks)
+            answer = ask_with_tools(args.question)
 
             print("\nDesk:")
             print(answer)
@@ -206,7 +192,6 @@ def main():
     elif args.command == "chat":
 
         start_chat()
-
 
 if __name__ == "__main__":
     main()
