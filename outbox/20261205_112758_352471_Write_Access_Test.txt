@@ -1,0 +1,4 @@
+To: customer@example.com
+Subject: Write Access Test
+
+Write permission verified.

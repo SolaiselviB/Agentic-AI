@@ -1,0 +1,4 @@
+To: test@example.com
+Subject: MCP permission test
+
+Testing read-token restrictions

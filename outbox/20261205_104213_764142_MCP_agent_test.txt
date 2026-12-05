@@ -1,0 +1,4 @@
+To: test@example.com
+Subject: MCP agent test
+
+This is a test draft created through the Desk agent.

@@ -136,3 +136,19 @@ Tool calling gives an LLM access to functions, but it does not automatically mak
 - Each agent may need separate integration logic for every system.
 - Tool schemas, authentication, and error handling may be duplicated.
 - Maintaining 50 connections becomes difficult as systems change.
+
+
+
+## Challenge 8 – MCP
+
+- **Context Retention:** Retrieved 30 orders across 32 tool calls; restart retrieval passed.
+- **Scalability:** Connected 5 MCP servers and dynamically discovered 52 tools.
+- **Multi-Server Routing:** Successfully routed tools across multiple servers.
+- **Authentication:** Unauthenticated requests rejected (HTTP 401); authenticated access passed.
+- **Token Accounting:** Verified per-response token tracking; no confirmed bug.
+
+
+
+
+
+

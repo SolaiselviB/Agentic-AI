@@ -2,6 +2,7 @@ import re
 import json
 import os
 import time
+import asyncio
 from desk.schemas import OrderRequest
 from pydantic import ValidationError
 from dotenv import load_dotenv
@@ -11,6 +12,11 @@ from openai import (
     APITimeoutError,
     RateLimitError,
     APIStatusError,
+)
+from desk.mcp_client import (
+    discover_all_tools,
+    convert_to_openai_tools,
+    call_mcp_tool,
 )
 
 load_dotenv()
@@ -519,14 +525,17 @@ def ask_with_tools(question: str) -> str:
 
 
 
-def run_agent(
+async def run_agent_async(
     question: str,
     max_steps: int = 80,
     max_tokens: int = 50000,
     timeout_seconds: int = 120,
 ) -> str:
-    
-    from desk.tools import TOOL_SCHEMAS, execute_tool
+        
+    mcp_tools, tool_server_map = await discover_all_tools()     
+    openai_tools = convert_to_openai_tools(mcp_tools)
+
+
     """Run a multi-step agent using the GPT Responses API."""
 
     start_time = time.monotonic()
@@ -595,7 +604,7 @@ def run_agent(
         model=MODEL,
         instructions=instructions,
         input=question,
-        tools=TOOL_SCHEMAS,
+        tools=openai_tools,
     )
 
     while True:
@@ -667,9 +676,15 @@ def run_agent(
 
             attempted_actions.append(call.name)
             # Execute the requested tool
-            result = execute_tool(call.name, call.arguments)
+            
+            arguments = json.loads(call.arguments)
 
-            if isinstance(result, dict) and result.get("ok") is True:
+            result = await call_mcp_tool(
+                call.name,
+                arguments,
+            )
+
+            if isinstance(result, dict) and result.get("ok") is not False:
                 completed_actions.append(call.name)
 
             result_text = json.dumps(result, default=str)
@@ -699,5 +714,20 @@ def run_agent(
             previous_response_id=response.id,
             instructions=instructions,
             input=tool_outputs,
-            tools=TOOL_SCHEMAS,
+            tools=openai_tools,
         )
+
+def run_agent(
+    question: str,
+    max_steps: int = 80,
+    max_tokens: int = 50000,
+    timeout_seconds: int = 120,
+) -> str:
+    return asyncio.run(
+        run_agent_async(
+            question=question,
+            max_steps=max_steps,
+            max_tokens=max_tokens,
+            timeout_seconds=timeout_seconds,
+        )
+    )
