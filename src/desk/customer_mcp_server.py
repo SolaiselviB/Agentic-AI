@@ -62,6 +62,14 @@ def require_auth():
     if get_access_token() is None:
         raise PermissionError("Authentication required.")
 
+def require_write_auth():
+    token = get_access_token()
+
+    if token is None:
+        raise PermissionError("Authentication required.")
+
+    if "write" not in token.scopes:
+        raise PermissionError("Write permission required.")
 
 @server.tool(description="Return the total number of customers.")
 def customer_count() -> dict:
@@ -271,6 +279,130 @@ def customer_order_count(customer_id: str) -> dict:
         (customer_id,),
     )
     return rows[0]
+
+
+
+def ensure_memory_table(conn):
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS customer_memory (
+            memory_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer_id TEXT NOT NULL,
+            memory_key TEXT NOT NULL,
+            memory_value TEXT NOT NULL,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+            UNIQUE(customer_id, memory_key)
+        )
+    """)
+
+
+@server.tool(description="Read saved preferences and facts for a customer.")
+def read_customer_memory(customer_id: str) -> dict:
+    require_auth()
+
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.row_factory = sqlite3.Row
+        ensure_memory_table(conn)
+
+        customer = conn.execute(
+            "SELECT customer_id FROM customers WHERE customer_id = ?",
+            (customer_id,),
+        ).fetchone()
+
+        if customer is None:
+            return {"error": "Customer not found"}
+
+        rows = conn.execute(
+            """
+            SELECT memory_key, memory_value, updated_at
+            FROM customer_memory
+            WHERE customer_id = ?
+            ORDER BY memory_key
+            """,
+            (customer_id,),
+        ).fetchall()
+
+    return {
+        "customer_id": customer_id,
+        "memories": [dict(row) for row in rows],
+    }
+
+
+@server.tool(description="Save a new fact or preference for a customer.")
+def write_customer_memory(
+    customer_id: str,
+    memory_key: str,
+    memory_value: str,
+) -> dict:
+    require_write_auth()
+
+    if not memory_key.strip() or not memory_value.strip():
+        raise ValueError("Memory key and value cannot be empty.")
+
+    with sqlite3.connect(DB_PATH) as conn:
+        ensure_memory_table(conn)
+
+        customer = conn.execute(
+            "SELECT customer_id FROM customers WHERE customer_id = ?",
+            (customer_id,),
+        ).fetchone()
+
+        if customer is None:
+            return {"error": "Customer not found"}
+
+        existing = conn.execute(
+            """
+            SELECT memory_id FROM customer_memory
+            WHERE customer_id = ? AND memory_key = ?
+            """,
+            (customer_id, memory_key.strip()),
+        ).fetchone()
+
+        if existing:
+            return {
+                "error": "Memory already exists. Use update_customer_memory."
+            }
+
+        conn.execute(
+            """
+            INSERT INTO customer_memory
+                (customer_id, memory_key, memory_value)
+            VALUES (?, ?, ?)
+            """,
+            (customer_id, memory_key.strip(), memory_value.strip()),
+        )
+
+    return {"ok": True, "message": "Customer memory saved."}
+
+
+@server.tool(description="Update an existing saved customer preference or fact.")
+def update_customer_memory(
+    customer_id: str,
+    memory_key: str,
+    memory_value: str,
+) -> dict:
+    require_write_auth()
+
+    if not memory_key.strip() or not memory_value.strip():
+        raise ValueError("Memory key and value cannot be empty.")
+
+    with sqlite3.connect(DB_PATH) as conn:
+        ensure_memory_table(conn)
+
+        cursor = conn.execute(
+            """
+            UPDATE customer_memory
+            SET memory_value = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE customer_id = ? AND memory_key = ?
+            """,
+            (memory_value.strip(), customer_id, memory_key.strip()),
+        )
+
+        if cursor.rowcount == 0:
+            return {"error": "Memory not found. Write it first."}
+
+    return {"ok": True, "message": "Customer memory updated."}
+
 
 
 if __name__ == "__main__":

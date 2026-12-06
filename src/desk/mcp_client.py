@@ -1,3 +1,4 @@
+import re
 import os
 import json
 from mcp import ClientSession
@@ -189,6 +190,27 @@ def convert_to_openai_tools(mcp_tools):
 
     return openai_tools
 
+def select_relevant_tools(question, mcp_tools, max_tools=8):
+    """Select relevant tools using local keyword matching."""
+
+    words = set(re.findall(r"[a-zA-Z_]+", question.lower()))
+
+    scored_tools = []
+
+    for tool in mcp_tools:
+        description = f"{tool.name} {tool.description or ''}".lower()
+        tool_words = set(re.findall(r"[a-zA-Z_]+", description))
+
+        score = len(words & tool_words)
+
+        if score > 0:
+            scored_tools.append((score, tool))
+
+    scored_tools.sort(key=lambda item: item[0], reverse=True)
+
+    selected = [tool for score, tool in scored_tools[:max_tools]]
+
+    return selected
 
 async def call_mcp_tool(tool_name, arguments, server_name=None):
     if server_name is None:

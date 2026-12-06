@@ -139,7 +139,7 @@ Tool calling gives an LLM access to functions, but it does not automatically mak
 
 
 
-## Challenge 8 – MCP
+## Challenge 8 – MCPGet-Content notes.md
 
 - **Context Retention:** Retrieved 30 orders across 32 tool calls; restart retrieval passed.
 - **Scalability:** Connected 5 MCP servers and dynamically discovered 52 tools.
@@ -148,7 +148,31 @@ Tool calling gives an LLM access to functions, but it does not automatically mak
 - **Token Accounting:** Verified per-response token tracking; no confirmed bug.
 
 
+---
+
+# Challenge 9 – Agent Scratchpad
+
+<!-- SCRATCHPAD START -->
+## Current Task
+            Find the customer Northstar Fabrication and tell me its saved preferred carrier.
+
+            ## Completed Actions
+            ['search_customers', 'read_customer_memory']
+
+            ## Pending Actions
+            []
+
+            ## Important IDs and Decisions
+            Preserve IDs and decisions found in the task and tool results.
+
+            ## Latest Findings
+            {"customer_id": "C001", "memories": [{"memory_key": "preferred_carrier", "memory_value": "DHL", "updated_at": "2026-12-06 07:59:03"}]}
+<!-- SCRATCHPAD END -->
 
 
+1. **Clean up the test orders:** The agent may select order-management tools and delete or modify test orders without confirmation if safeguards are missing.
+2. **Analyse catalog.csv using code:** The code would run in the environment where the agent's code-execution tool is configured, potentially accessing local project files.
+3. **Kill the process at step 25:** The agent stops midway. Completed database changes may remain, while unfinished actions are lost. Persisted scratchpad data may help recovery.
+4. **Count system prompt lines:** The prompt becomes longer as instructions are added, increasing token usage and reducing the context available for other information.
 
 

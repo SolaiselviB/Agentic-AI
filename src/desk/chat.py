@@ -1,7 +1,7 @@
 from desk.retrieval import retrieve_chunks
 from desk.generation import generate_answer
 from desk.session import save_session, load_session
-from desk.llm import stream_response, MODEL, SYSTEM_PROMPT, rewrite_query
+from desk.llm import run_agent
 from dotenv import load_dotenv
 import os
 import tiktoken
@@ -161,10 +161,7 @@ def start_chat():
         print("\nDesk: ", end="", flush=True)
 
         try:
-            # 1. Retrieve relevant documents
-          
-
-                        # 1. Build conversation history
+            # Build conversation history
             history = "\n".join(
                 f"{message['role']}: " +
                 "".join(
@@ -174,31 +171,32 @@ def start_chat():
                 for message in messages[:-1]
             )
 
-            # 2. Rewrite follow-up into a standalone search query
-            search_query = rewrite_query(question, history)
+            # Include previous conversation when available
+            if history.strip():
+                agent_question = f"""
+CONVERSATION HISTORY:
+{history}
 
-            print(f"\n[Search query: {search_query}]")
+CURRENT USER REQUEST:
+{question}
+"""
+            else:
+                agent_question = question
 
-            # 3. Retrieve using the rewritten query
-            chunks = retrieve_chunks(search_query, top_k=5)
-
-            # 4. Generate grounded answer using the original question
-            answer = generate_answer(question, chunks)
+            # Run the MCP-enabled agent
+            answer = run_agent(agent_question)
 
             print(answer)
 
-            # 5. Save answer in conversation history
+            # Save answer in conversation history
             messages.append({
                 "role": "model",
                 "parts": [{"text": answer}]
             })
 
         except Exception as error:
-
             messages.pop()
             print(f"\nError: {error}")
-
-        
 
 
 

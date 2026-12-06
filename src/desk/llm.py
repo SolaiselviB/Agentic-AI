@@ -1,8 +1,11 @@
 import re
+import uuid
 import json
 import os
 import time
 import asyncio
+import tiktoken
+from pathlib import Path
 from desk.schemas import OrderRequest
 from pydantic import ValidationError
 from dotenv import load_dotenv
@@ -16,6 +19,7 @@ from openai import (
 from desk.mcp_client import (
     discover_all_tools,
     convert_to_openai_tools,
+    select_relevant_tools,
     call_mcp_tool,
 )
 
@@ -45,7 +49,246 @@ Do not invent order details or company policies.
 If you do not know something, say so.
 """
 
+ENCODING = tiktoken.get_encoding("o200k_base")
 
+MAX_TOOL_RESULT_CHARS = 4000 
+COMPACTION_THRESHOLD = 12000
+
+def count_tokens(value):
+    """Estimate tokens locally without an API call."""
+    if not isinstance(value, str):
+        value = json.dumps(value, default=str)
+
+    return len(ENCODING.encode(value))
+
+
+
+RESULT_STORE_DIR = Path("tool_results")
+RESULT_PAGE_SIZE = 2000
+
+
+def save_tool_result(result_text):
+    """Save a large tool result and return a retrieval handle."""
+    RESULT_STORE_DIR.mkdir(parents=True, exist_ok=True)
+
+    result_id = str(uuid.uuid4())
+    result_path = RESULT_STORE_DIR / f"{result_id}.json"
+
+    result_path.write_text(result_text, encoding="utf-8")
+
+    return {
+        "result_id": result_id,
+        "file_path": str(result_path),
+        "characters": len(result_text),
+    }
+
+
+def get_result_path(result_id):
+    """Resolve a result ID safely."""
+    try:
+        result_id = str(uuid.UUID(result_id))
+    except (ValueError, TypeError, AttributeError):
+        raise ValueError("Invalid result ID.")
+
+    path = RESULT_STORE_DIR / f"{result_id}.json"
+
+    if not path.is_file():
+        raise FileNotFoundError("Saved tool result not found.")
+
+    return path
+
+
+def read_tool_result(result_id, page=1):
+    """Read one page of a saved tool result."""
+    if page < 1:
+        return {"ok": False, "error": "Page must be 1 or greater."}
+
+    path = get_result_path(result_id)
+    content = path.read_text(encoding="utf-8")
+
+    total_chars = len(content)
+    total_pages = max(
+        1,
+        (total_chars + RESULT_PAGE_SIZE - 1) // RESULT_PAGE_SIZE
+    )
+
+    if page > total_pages:
+        return {
+            "ok": False,
+            "error": f"Page {page} does not exist. Total pages: {total_pages}."
+        }
+
+    start = (page - 1) * RESULT_PAGE_SIZE
+    end = start + RESULT_PAGE_SIZE
+
+    return {
+        "ok": True,
+        "result_id": result_id,
+        "page": page,
+        "total_pages": total_pages,
+        "content": content[start:end],
+        "has_more": page < total_pages,
+    }
+
+
+def search_tool_result(result_id, query):
+    """Search saved result text and return matching excerpts."""
+    if not query.strip():
+        return {"ok": False, "error": "Search query cannot be empty."}
+
+    path = get_result_path(result_id)
+    content = path.read_text(encoding="utf-8")
+
+    matches = []
+    query_lower = query.lower()
+
+    for line_number, line in enumerate(content.splitlines(), start=1):
+        if query_lower in line.lower():
+            matches.append({
+                "line": line_number,
+                "text": line[:500],
+            })
+
+            if len(matches) >= 20:
+                break
+
+    return {
+        "ok": True,
+        "result_id": result_id,
+        "query": query,
+        "matches": matches,
+        "match_limit": 20,
+    }
+
+
+def limit_tool_result(result):
+    """Keep small results inline and save large results to disk."""
+    result_text = json.dumps(result, default=str, ensure_ascii=False)
+
+    if len(result_text) <= MAX_TOOL_RESULT_CHARS:
+        return result_text
+
+    saved = save_tool_result(result_text)
+
+    return json.dumps({
+        "ok": True,
+        "large_result_saved": True,
+        "result_id": saved["result_id"],
+        "characters": saved["characters"],
+        "preview": result_text[:1000],
+        "message": (
+            "The complete result was saved to disk. "
+            "Use read_tool_result with the result_id and page number "
+            "to retrieve it, or search_tool_result to find matching content."
+        ),
+    }, ensure_ascii=False)
+
+    
+def print_context_budget(instructions, tools, question, tool_results):
+    system_tokens = count_tokens(instructions)
+    tool_tokens = count_tokens(tools)
+    history_tokens = count_tokens(question)
+    result_tokens = count_tokens(tool_results)
+
+    estimated_total = (
+        system_tokens
+        + tool_tokens
+        + history_tokens
+        + result_tokens
+    )
+
+    print("\n===== CONTEXT BUDGET =====")
+    print(f"System prompt:  {system_tokens}")
+    print(f"Tool definitions: {tool_tokens}")
+    print(f"History:        {history_tokens}")
+    print(f"Tool results:   {result_tokens}")
+    print("--------------------------")
+    print(f"Estimated total: {estimated_total}")
+    print("==========================\n")
+    
+
+def compact_context(question, completed_actions, attempted_actions, tool_results):
+    """Build a compact summary while preserving important context."""
+
+    recent_completed = completed_actions[-5:]
+    recent_attempted = attempted_actions[-5:]
+    recent_results = tool_results[-3:]
+
+    older_completed_count = max(
+        0, len(completed_actions) - len(recent_completed)
+    )
+
+    scratchpad = read_scratchpad()
+
+    summary = f"""
+ORIGINAL USER GOAL:
+{question}
+
+SAVED SCRATCHPAD:
+{scratchpad}
+
+COMPLETED ACTIONS:
+{older_completed_count} earlier actions completed.
+Most recent completed actions:
+{recent_completed}
+
+RECENT ATTEMPTED ACTIONS:
+{recent_attempted}
+
+RECENT TOOL RESULTS:
+{recent_results}
+
+Continue the original task. Do not repeat completed actions.
+Preserve all known IDs and decisions.
+Never invent missing information.
+"""
+
+    return summary
+
+
+
+SCRATCHPAD_FILE = Path("notes.md")
+
+START_MARKER = "<!-- SCRATCHPAD START -->"
+END_MARKER = "<!-- SCRATCHPAD END -->"
+
+
+def read_scratchpad():
+    """Read the agent's persistent working notes."""
+
+    content = SCRATCHPAD_FILE.read_text(encoding="utf-8")
+
+    start = content.find(START_MARKER)
+    end = content.find(END_MARKER)
+
+    if start == -1 or end == -1 or end <= start:
+        return "Scratchpad section not found."
+
+    return content[start + len(START_MARKER):end].strip()
+
+
+def update_scratchpad(new_notes):
+    """Update only the scratchpad section in notes.md."""
+
+    content = SCRATCHPAD_FILE.read_text(encoding="utf-8")
+
+    start = content.find(START_MARKER)
+    end = content.find(END_MARKER)
+
+    if start == -1 or end == -1 or end <= start:
+        raise ValueError("Scratchpad markers are missing or invalid.")
+
+    updated = (
+        content[:start + len(START_MARKER)]
+        + "\n"
+        + new_notes.strip()
+        + "\n"
+        + content[end:]
+    )
+
+    SCRATCHPAD_FILE.write_text(updated, encoding="utf-8")
+    
+    
 def get_client():
 
     if not API_KEY:
@@ -532,18 +775,117 @@ async def run_agent_async(
     timeout_seconds: int = 120,
 ) -> str:
         
-    mcp_tools, tool_server_map = await discover_all_tools()     
-    openai_tools = convert_to_openai_tools(mcp_tools)
+    mcp_tools, tool_server_map = await discover_all_tools()
+
+    
+    selected_tools = select_relevant_tools(question, mcp_tools)
+
+    if not selected_tools:
+        selected_tools = mcp_tools[:8]
+
+    # Keep customer lookup and memory reading available.
+    # The agent retrieves memory only when the task requires it.
+    required_customer_tools = {
+        "search_customers",
+        "read_customer_memory",
+    }
+
+    selected_names = {tool.name for tool in selected_tools}
+
+    for tool in mcp_tools:
+        if (
+            tool.name in required_customer_tools
+            and tool.name not in selected_names
+        ):
+            selected_tools.append(tool)
+            selected_names.add(tool.name)
+
+
+    openai_tools = convert_to_openai_tools(selected_tools)
+    
+    openai_tools.append({
+        "type": "function",
+        "name": "search_tools",
+        "description": (
+            "Search the complete MCP tool catalogue when a required "
+            "business capability is not available among the current tools. "
+            "Use this to discover additional tools by describing the task."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Describe the capability or tool needed."
+                }
+            },
+            "required": ["query"],
+            "additionalProperties": False
+        }
+    })
+
+
+
+
+    openai_tools.extend([
+        {
+            "type": "function",
+            "name": "read_tool_result",
+            "description": (
+                "Read a page of a previously saved large tool result. "
+                "Use the result_id returned by the original tool."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "result_id": {"type": "string"},
+                    "page": {
+                        "type": "integer",
+                        "description": "Page number starting from 1."
+                    }
+                },
+                "required": ["result_id", "page"],
+                "additionalProperties": False
+            }
+        },
+        {
+            "type": "function",
+            "name": "search_tool_result",
+            "description": (
+                "Search within a previously saved large tool result "
+                "without reading every page."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "result_id": {"type": "string"},
+                    "query": {"type": "string"}
+                },
+                "required": ["result_id", "query"],
+                "additionalProperties": False
+            }
+        }
+    ])
+
+
+
+    print(
+        f"\n[TOOL SELECTION] "
+        f"Selected {len(selected_tools)} of {len(mcp_tools)} available tools."
+    )
 
 
     """Run a multi-step agent using the GPT Responses API."""
 
     start_time = time.monotonic()
     total_tokens = 0
+    total_input_tokens = 0
+    cached_input_tokens = 0
     seen_calls = set()
     trace_step = 0
     attempted_actions = []
     completed_actions = []
+    tool_result_texts = []
 
     def stop_report(reason: str) -> str:
         attempted = ", ".join(attempted_actions) or "None"
@@ -598,6 +940,14 @@ async def run_agent_async(
     11. Before responding, verify that every requested action
         has been attempted.
     12. Provide a final summary of completed and incomplete actions.
+    13. CUSTOMER MEMORY:
+        When a task concerns a specific customer, identify the customer
+        using search_customers if the customer ID is unknown.
+        Then call read_customer_memory for that customer.
+        Use relevant saved preferences when completing the task.
+        Do not retrieve customer memory for unrelated requests.
+        Never invent customer preferences or treat missing memory
+        as a known preference.
     """
 
     response = client.responses.create(
@@ -606,15 +956,52 @@ async def run_agent_async(
         input=question,
         tools=openai_tools,
     )
+    
+    print_context_budget(
+        instructions,
+        openai_tools,
+        question,
+        tool_result_texts,
+    )
+    
 
     while True:
 
         # Track token usage
+        # Track token usage, including cached input tokens
         usage = response.usage
+
         if usage:
             total_tokens += (
                 usage.input_tokens + usage.output_tokens
             )
+            total_input_tokens += usage.input_tokens
+            
+            
+            input_details = getattr(
+                usage, "input_tokens_details", None
+            )
+
+            cached_now = (
+                getattr(input_details, "cached_tokens", 0)
+                if input_details else 0
+            )
+
+            print(
+                f"[USAGE DEBUG] Input: {usage.input_tokens}, "
+                f"Cached: {cached_now}"
+            )
+
+
+
+            input_details = getattr(
+                usage, "input_tokens_details", None
+            )
+
+            if input_details:
+                cached_input_tokens += getattr(
+                    input_details, "cached_tokens", 0
+                )
 
         # Stop if the token budget is exceeded
         if total_tokens >= max_tokens:
@@ -636,6 +1023,18 @@ async def run_agent_async(
 
         # No more tool calls means GPT has finished
         if not tool_calls:
+            cache_percentage = (
+                cached_input_tokens / total_input_tokens * 100
+                if total_input_tokens > 0
+                else 0
+            )
+
+            print("\n===== PROMPT CACHE REPORT =====")
+            print(f"Total tokens used: {total_tokens}")
+            print(f"Cached input tokens: {cached_input_tokens}")
+            print(f"Cache hit percentage: {cache_percentage:.2f}%")
+            print("================================")
+
             return (
                 response.output_text
                 or "The agent finished without a final text response."
@@ -679,15 +1078,96 @@ async def run_agent_async(
             
             arguments = json.loads(call.arguments)
 
-            result = await call_mcp_tool(
-                call.name,
-                arguments,
-            )
+            if call.name == "read_tool_result":
+                try:
+                    result = read_tool_result(
+                        arguments["result_id"],
+                        arguments.get("page", 1),
+                    )
+                except (ValueError, FileNotFoundError) as exc:
+                    result = {"ok": False, "error": str(exc)}
+
+            elif call.name == "search_tool_result":
+                try:
+                    result = search_tool_result(
+                        arguments["result_id"],
+                        arguments["query"],
+                    )
+                except (ValueError, FileNotFoundError) as exc:
+                    result = {"ok": False, "error": str(exc)}
+
+            elif call.name == "search_tools":
+                query = arguments.get("query", "")
+
+                matching_tools = select_relevant_tools(
+                    query,
+                    mcp_tools,
+                    max_tools=8,
+                )
+
+                new_tool_definitions = convert_to_openai_tools(
+                    matching_tools
+                )
+
+                existing_names = {
+                    tool["name"] for tool in openai_tools
+                }
+
+                newly_loaded = []
+
+                for tool in new_tool_definitions:
+                    if tool["name"] not in existing_names:
+                        openai_tools.append(tool)
+                        existing_names.add(tool["name"])
+                        newly_loaded.append(tool["name"])
+
+                result = {
+                    "ok": True,
+                    "newly_loaded_tools": newly_loaded,
+                    "matching_tools": [
+                        {
+                            "name": tool.name,
+                            "description": tool.description or ""
+                        }
+                        for tool in matching_tools
+                    ],
+                    "message": (
+                        "Additional tools are now available."
+                        if matching_tools
+                        else "No matching tools found. Try a different search query."
+                    )
+                }
+
+            else:
+                result = await call_mcp_tool(
+                    call.name,
+                    arguments,
+                )
 
             if isinstance(result, dict) and result.get("ok") is not False:
                 completed_actions.append(call.name)
 
-            result_text = json.dumps(result, default=str)
+            result_text = limit_tool_result(result)
+            
+            tool_result_texts.append(result_text)
+
+
+            update_scratchpad(f"""
+            ## Current Task
+            {question}
+
+            ## Completed Actions
+            {completed_actions}
+
+            ## Pending Actions
+            {[a for a in attempted_actions if a not in completed_actions]}
+
+            ## Important IDs and Decisions
+            Preserve IDs and decisions found in the task and tool results.
+
+            ## Latest Findings
+            {result_text[-1500:]}
+            """)
 
             # Readable execution trace
             print(f"\n[AGENT STEP {trace_step}]")
@@ -695,6 +1175,16 @@ async def run_agent_async(
             print(f"Arguments: {call.arguments}")
             print(f"Result size: {len(result_text)} characters")
             print(f"Tokens used so far: {total_tokens}")
+
+
+
+            print_context_budget(
+                instructions,
+                openai_tools,
+                question,
+                tool_result_texts,
+            )
+
 
             tool_outputs.append({
                 "type": "function_call_output",
@@ -709,13 +1199,52 @@ async def run_agent_async(
                 )
 
         # Give tool results back to GPT for its next decision
-        response = client.responses.create(
-            model=MODEL,
-            previous_response_id=response.id,
-            instructions=instructions,
-            input=tool_outputs,
-            tools=openai_tools,
+        # Estimate the current context size
+        context_estimate = (
+            count_tokens(instructions)
+            + count_tokens(openai_tools)
+            + count_tokens(question)
+            + count_tokens(tool_result_texts)
         )
+
+        if context_estimate >= COMPACTION_THRESHOLD:
+
+            print(
+                f"\n[COMPACTION] Context reached "
+                f"{context_estimate} tokens."
+            )
+
+            compacted_input = compact_context(
+                question,
+                completed_actions,
+                attempted_actions,
+                tool_result_texts,
+            )
+
+            # Start a fresh Responses API conversation
+            response = client.responses.create(
+                model=MODEL,
+                instructions=instructions,
+                input=compacted_input,
+                tools=openai_tools,
+            )
+
+            # Keep only recent results for future budget estimates
+            completed_actions = completed_actions[-5:]
+            attempted_actions = attempted_actions[-5:]
+            tool_result_texts = tool_result_texts[-3:]
+
+            print("[COMPACTION] Context reset completed.")
+
+        else:
+            # Continue the existing conversation
+            response = client.responses.create(
+                model=MODEL,
+                previous_response_id=response.id,
+                instructions=instructions,
+                input=tool_outputs,
+                tools=openai_tools,
+            )
 
 def run_agent(
     question: str,
