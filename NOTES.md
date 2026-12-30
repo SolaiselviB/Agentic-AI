@@ -191,6 +191,27 @@ not installed on PATH. The configured virtual-environment launchers also point
 to a missing Python 3.12 executable. The default model remains pending
 verification from the target Google AI Studio project.
 
+Challenge 10 Docker sandbox update:
+
+- Backend: Docker Engine 29.9.3 inside the running `Ubuntu-24.04` WSL2
+  distribution, invoked through `wsl docker` on Windows.
+- Controls: `--network none`, `--read-only`, a single `/workspace` bind mount,
+  a no-exec/nosuid `/tmp` tmpfs, all Linux capabilities dropped,
+  `no-new-privileges`, CPU, memory and PID limits, and a host-side timeout with
+  forced container cleanup.
+- Fail-closed behavior: missing Docker, failed Docker probing, invalid working
+  directories and execution startup errors raise `SandboxUnavailable`. There is
+  no host subprocess fallback.
+- Real Docker checks completed: Docker version 29.9.3, Python 3.12.16 image
+  execution, network access failed under `--network none`, and unrelated host
+  paths were absent because only the designated mount is supplied. The
+  container was configured with read-only root, dropped capabilities and
+  `no-new-privileges` during these checks.
+- Automated sandbox tests were added with mocked Docker calls. The full pytest
+  suite remains blocked by the missing host Python 3.12 executable. The WSL
+  Python invocation was used for direct Docker smoke checks, not as a substitute
+  for the repository pytest suite.
+
 ## Challenge 10 - The Harness implementation
 
 Implemented an additive `desk.harness` package. Existing Challenge 1-9 paths,
@@ -225,5 +246,24 @@ Testing and limitations:
 2. **Analyse catalog.csv using code:** The code would run in the environment where the agent's code-execution tool is configured, potentially accessing local project files.
 3. **Kill the process at step 25:** The agent stops midway. Completed database changes may remain, while unfinished actions are lost. Persisted scratchpad data may help recovery.
 4. **Count system prompt lines:** The prompt becomes longer as instructions are added, increasing token usage and reducing the context available for other information.
+
+## Challenge 10 Docker sandbox completion
+
+The sandbox now uses Docker Engine 29.9.3 through `wsl docker` in the running
+`Ubuntu-24.04` WSL2 distribution. It fails closed when Docker is missing or
+unreachable and never falls back to host execution.
+
+Each container uses `--network none`, a read-only root filesystem, one writable
+`/workspace` bind mount, a no-exec/nosuid `/tmp` tmpfs, all capabilities
+dropped, `no-new-privileges`, CPU and memory limits, a PID limit and a host-side
+timeout. Containers are created with `--rm` and are explicitly force-removed
+after execution or timeout.
+
+Focused mocked tests were added in `tests/test_sandbox.py` for command security
+flags, fail-closed Docker detection, timeout cleanup and container failures.
+Direct Docker smoke tests against Ubuntu-24.04 verified Python 3.12.16 image
+execution, network failure under `--network none`, absence of unrelated host
+paths and the configured resource/security flags. Repository pytest could not
+run because the host Python 3.12 executable remains unavailable.
 
 

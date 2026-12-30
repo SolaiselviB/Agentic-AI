@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -38,4 +39,5 @@ def test_project_instructions_are_loaded():
 
 def test_sandbox_fails_closed_without_backend(tmp_path: Path):
     with pytest.raises(SandboxUnavailable):
-        Sandbox(tmp_path).run(["python", "-c", "print(1)"])
+        with patch("desk.harness.sandbox.shutil.which", return_value=None):
+            Sandbox(tmp_path)
