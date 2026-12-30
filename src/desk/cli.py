@@ -135,11 +135,15 @@
 
 
 import argparse
+import json
+from pathlib import Path
 from desk.llm import run_agent
 from desk.chat import start_chat
 from desk.llm import ask_model
 from desk.retrieval import retrieve_chunks
 from desk.generation import generate_answer
+from desk.harness import HarnessRunner, PermissionMode
+from desk.harness.sandbox import Sandbox, SandboxUnavailable
 
 
 def main():
@@ -174,6 +178,21 @@ def main():
         help="Start an interactive conversation"
     )
 
+    harness_parser = subparsers.add_parser(
+        "harness",
+        help="Run Challenge 10 harness controls"
+    )
+    harness_subparsers = harness_parser.add_subparsers(dest="harness_command", required=True)
+    harness_run = harness_subparsers.add_parser("run")
+    harness_run.add_argument("goal")
+    harness_run.add_argument("--mode", choices=[mode.value for mode in PermissionMode],
+                             default=PermissionMode.ASK_ON_WRITE.value)
+    harness_run.add_argument("--tool")
+    harness_run.add_argument("--arguments", default="{}")
+    harness_resume = harness_subparsers.add_parser("resume")
+    harness_resume.add_argument("run_id")
+    harness_resume.add_argument("--runs", default="runs")
+
     args = parser.parse_args()
 
     if args.command == "ask":
@@ -190,6 +209,24 @@ def main():
     elif args.command == "chat":
 
         start_chat()
+
+    elif args.command == "harness":
+        if args.harness_command == "run":
+            runner = HarnessRunner(Path("runs"), PermissionMode(args.mode))
+            state = runner.start(args.goal)
+            print(f"Harness run started: {state.run_id}")
+            if args.tool:
+                try:
+                    runner.set_executor(lambda name, values: {"ok": True, "tool": name, "arguments": values})
+                    result = runner.execute(args.tool, json.loads(args.arguments))
+                    print(json.dumps(result, indent=2))
+                except Exception as error:
+                    print(f"Harness action stopped: {error}")
+            runner.stop("completed")
+        else:
+            runner = HarnessRunner(Path(args.runs))
+            state = runner.resume(args.run_id)
+            print(f"Harness run resumed: {state.run_id}, step {state.step}")
 
 if __name__ == "__main__":
     main()

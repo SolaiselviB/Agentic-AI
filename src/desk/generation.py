@@ -2,7 +2,7 @@ from desk.llm import get_client, MODEL
 
 
 def generate_answer(question: str, chunks: list[dict]) -> str:
-    """Generate a grounded answer using Azure GPT."""
+    """Generate a grounded answer using the configured Gemini model."""
 
     if not chunks:
         return "not in the documents"

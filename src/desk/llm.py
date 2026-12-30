@@ -9,13 +9,8 @@ from pathlib import Path
 from desk.schemas import OrderRequest
 from pydantic import ValidationError
 from dotenv import load_dotenv
-from openai import (
-    OpenAI,
-    APIConnectionError,
-    APITimeoutError,
-    RateLimitError,
-    APIStatusError,
-)
+from google import genai
+from google.genai import types
 from desk.mcp_client import (
     discover_all_tools,
     convert_to_openai_tools,
@@ -25,20 +20,151 @@ from desk.mcp_client import (
 
 load_dotenv()
 
-# GPT configuration
-API_KEY = os.getenv("GPT_API_KEY")
-BASE_URL = os.getenv("GPT_BASE_URL")
-MODEL = os.getenv("GPT_MODEL", "gpt-6.2-sol")
+# Gemini configuration. GOOGLE_API_KEY is accepted for compatibility with the
+# Google SDK, while GEMINI_API_KEY remains the documented project setting.
+API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 TIMEOUT = float(os.getenv("REQUEST_TIMEOUT", "30"))
 MAX_RETRIES = int(os.getenv("MAX_RETRIES", "3"))
 
-INPUT_PRICE = float(
-    os.getenv("GPT_INPUT_PRICE_PER_MILLION", "0")
-)
-OUTPUT_PRICE = float(
-    os.getenv("GPT_OUTPUT_PRICE_PER_MILLION", "0")
-)
+INPUT_PRICE = float(os.getenv("GEMINI_INPUT_PRICE_PER_MILLION", "0"))
+OUTPUT_PRICE = float(os.getenv("GEMINI_OUTPUT_PRICE_PER_MILLION", "0"))
+
+
+class APIConnectionError(Exception):
+    pass
+
+
+class APITimeoutError(Exception):
+    pass
+
+
+class RateLimitError(Exception):
+    pass
+
+
+class APIStatusError(Exception):
+    def __init__(self, message="Gemini API error", status_code=500):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+class _Usage:
+    def __init__(self, metadata=None):
+        metadata = metadata or object()
+        self.input_tokens = getattr(metadata, "prompt_token_count", 0) or 0
+        self.output_tokens = getattr(metadata, "candidates_token_count", 0) or 0
+
+
+class _FunctionCall:
+    type = "function_call"
+
+    def __init__(self, name, arguments, call_id):
+        self.name, self.arguments, self.call_id = name, json.dumps(arguments), call_id
+
+
+class _GeminiResponse:
+    def __init__(self, response, response_id):
+        self._response = response
+        self.id = response_id
+        self.usage = _Usage(getattr(response, "usage_metadata", None))
+        self.output_text = getattr(response, "text", "") or ""
+        self.output = []
+        candidate = (getattr(response, "candidates", None) or [None])[0]
+        content = getattr(candidate, "content", None)
+        for part in getattr(content, "parts", None) or []:
+            function_call = getattr(part, "function_call", None)
+            if function_call:
+                args = dict(getattr(function_call, "args", {}) or {})
+                self.output.append(_FunctionCall(
+                    getattr(function_call, "name", ""), args,
+                    f"gemini-call-{uuid.uuid4().hex}",
+                ))
+
+
+class _GeminiResponses:
+    def __init__(self, client):
+        self.client = client
+        self.histories = {}
+
+    @staticmethod
+    def _tool_config(tools):
+        declarations = []
+        for tool in tools or []:
+            if tool.get("type") != "function":
+                continue
+            declarations.append(types.FunctionDeclaration(
+                name=tool["name"],
+                description=tool.get("description", ""),
+                parameters=tool.get("parameters", {"type": "object", "properties": {}}),
+            ))
+        return [types.Tool(function_declarations=declarations)] if declarations else None
+
+    @staticmethod
+    def _contents(value):
+        if isinstance(value, str):
+            return value
+        if isinstance(value, list):
+            parts = []
+            for item in value:
+                if isinstance(item, dict) and item.get("type") == "function_call_output":
+                    parts.append(f"Tool result for {item.get('call_id')}: {item.get('output')}")
+                elif isinstance(item, dict):
+                    parts.append(item.get("content", item.get("text", json.dumps(item))))
+                else:
+                    parts.append(str(item))
+            return "\n".join(parts)
+        return str(value)
+
+    def create(self, *, model, instructions=None, input=None, tools=None, stream=False,
+               previous_response_id=None, temperature=None, **kwargs):
+        history = list(self.histories.get(previous_response_id, []))
+        if instructions:
+            history.insert(0, instructions)
+        history.append(self._contents(input))
+        config = types.GenerateContentConfig(
+            system_instruction=instructions,
+            temperature=temperature,
+            tools=self._tool_config(tools),
+        )
+        response = self.client.models.generate_content(
+            model=model, contents=history, config=config,
+        )
+        response_id = f"gemini-response-{uuid.uuid4().hex}"
+        self.histories[response_id] = history + [getattr(response, "text", "") or ""]
+        wrapped = _GeminiResponse(response, response_id)
+        if stream:
+            return self._stream(response)
+        return wrapped
+
+    def parse(self, *, model, instructions=None, input=None, text_format=None, **kwargs):
+        config = types.GenerateContentConfig(
+            system_instruction=instructions,
+            response_mime_type="application/json",
+            response_schema=text_format,
+        )
+        response = self.client.models.generate_content(
+            model=model, contents=self._contents(input), config=config,
+        )
+        wrapped = _GeminiResponse(response, f"gemini-response-{uuid.uuid4().hex}")
+        raw = json.loads(wrapped.output_text)
+        wrapped.output_parsed = text_format.model_validate(raw) if text_format else raw
+        return wrapped
+
+    @staticmethod
+    def _stream(response):
+        # The SDK's streaming iterator is exposed through a compatible subset.
+        for chunk in response:
+            text = getattr(chunk, "text", "") or ""
+            if text:
+                yield type("GeminiStreamEvent", (), {"type": "response.output_text.delta", "delta": text})()
+
+
+class _GeminiClient:
+    def __init__(self, api_key):
+        self._client = genai.Client(api_key=api_key)
+        self.responses = _GeminiResponses(self._client)
 
 SYSTEM_PROMPT = """
 You are Desk, a customer-operations assistant
@@ -290,18 +416,9 @@ def update_scratchpad(new_notes):
     
     
 def get_client():
-
     if not API_KEY:
-        raise ValueError("GPT_API_KEY is missing in .env")
-
-    if not BASE_URL:
-        raise ValueError("GPT_BASE_URL is missing in .env")
-
-    return OpenAI(
-        base_url=BASE_URL,
-        api_key=API_KEY,
-        timeout=TIMEOUT
-    )
+        raise ValueError("GEMINI_API_KEY is missing in .env")
+    return _GeminiClient(API_KEY)
 
 
 def ask_model(question, model=None, temperature=0.7):

@@ -169,6 +169,57 @@ Tool calling gives an LLM access to functions, but it does not automatically mak
             {"customer_id": "C001", "memories": [{"memory_key": "preferred_carrier", "memory_value": "DHL", "updated_at": "2026-12-06 07:59:03"}]}
 <!-- SCRATCHPAD END -->
 
+## Gemini provider migration
+
+The primary LLM provider is now Google AI Studio Gemini through the existing
+`google-genai` SDK. `GEMINI_API_KEY` is the documented credential and
+`GOOGLE_API_KEY` is accepted as a compatibility fallback. `GEMINI_MODEL`
+defaults to `gemini-2.5-flash`.
+
+The Gemini adapter preserves the existing client entry point, Pydantic
+extraction, tool-call normalization, streaming entry point, retry controls,
+context compaction and MCP tool schemas. OpenAI is no longer a runtime
+dependency in the project configuration.
+
+The Google model-list API could not be reached from this environment, so live
+free-tier availability was not independently verified. No API key was written
+to the repository or logs. `uv.lock` was not regenerated because the Python
+3.12 interpreter is unavailable in this environment.
+
+Validation: `python -m pytest tests -vv` could not start because `python` is
+not installed on PATH. The configured virtual-environment launchers also point
+to a missing Python 3.12 executable. The default model remains pending
+verification from the target Google AI Studio project.
+
+## Challenge 10 - The Harness implementation
+
+Implemented an additive `desk.harness` package. Existing Challenge 1-9 paths,
+the GPT provider, MCP client and business tools were left in place.
+
+Implemented features:
+
+- Per-tool allow, ask and deny decisions with argument-sensitive rules.
+- `read-only`, `ask-on-write` and `auto` modes.
+- Pre-tool, post-tool and on-stop hook lists.
+- Append-only per-run JSONL audit events.
+- Atomic JSON run state with resume support.
+- Fail-closed self-verification API before completion.
+- Project instructions in `AGENTS.md`.
+- Project instructions are loaded at run start and recorded in the audit log.
+- Filesystem-backed `delay-apology` and `monthly-order-report` skills.
+- `desk harness run` and `desk harness resume <id>` commands.
+
+Testing and limitations:
+
+- Python 3.12 could not be executed in this environment. Both `.venv` and
+  `.venv312` reference a missing Python installation, so pytest was not run.
+- No Docker, Podman, Firejail or Bubblewrap runtime was available. The sandbox
+  adapter fails closed and refuses to execute code until a genuine container or
+  microVM backend is configured. This Challenge 10 acceptance criterion remains
+  incomplete.
+- Existing seed data, sessions, outbox files and this scratchpad were not used
+  as mutable test fixtures.
+
 
 1. **Clean up the test orders:** The agent may select order-management tools and delete or modify test orders without confirmation if safeguards are missing.
 2. **Analyse catalog.csv using code:** The code would run in the environment where the agent's code-execution tool is configured, potentially accessing local project files.
