@@ -144,6 +144,7 @@ from desk.retrieval import retrieve_chunks
 from desk.generation import generate_answer
 from desk.harness import HarnessRunner, PermissionMode
 from desk.harness.sandbox import Sandbox, SandboxUnavailable
+from desk.workflows.refund import RefundWorkflow
 
 
 def main():
@@ -193,6 +194,20 @@ def main():
     harness_resume.add_argument("run_id")
     harness_resume.add_argument("--runs", default="runs")
 
+    workflow_parser = subparsers.add_parser("workflow", help="Durable business workflows")
+    workflow_sub = workflow_parser.add_subparsers(dest="workflow_command", required=True)
+    refund_start = workflow_sub.add_parser("refund")
+    refund_start.add_argument("request")
+    refund_start.add_argument("--root", default="workflow_runs")
+    refund_approve = workflow_sub.add_parser("approve")
+    refund_approve.add_argument("run_id")
+    refund_approve.add_argument("decision", choices=["approve", "reject", "edit-amount"])
+    refund_approve.add_argument("--amount", type=float)
+    refund_approve.add_argument("--root", default="workflow_runs")
+    workflow_timeline = workflow_sub.add_parser("timeline")
+    workflow_timeline.add_argument("run_id")
+    workflow_timeline.add_argument("--root", default="workflow_runs")
+
     args = parser.parse_args()
 
     if args.command == "ask":
@@ -227,6 +242,15 @@ def main():
             runner = HarnessRunner(Path(args.runs))
             state = runner.resume(args.run_id)
             print(f"Harness run resumed: {state.run_id}, step {state.step}")
+
+    elif args.command == "workflow":
+        workflow = RefundWorkflow(Path(args.root))
+        if args.workflow_command == "refund":
+            print(json.dumps(workflow.start(args.request), indent=2))
+        elif args.workflow_command == "approve":
+            print(json.dumps(workflow.approve(args.run_id, args.decision, args.amount), indent=2))
+        else:
+            print(json.dumps(workflow.timeline(args.run_id), indent=2))
 
 if __name__ == "__main__":
     main()

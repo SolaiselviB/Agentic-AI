@@ -266,4 +266,17 @@ execution, network failure under `--network none`, absence of unrelated host
 paths and the configured resource/security flags. Repository pytest could not
 run because the host Python 3.12 executable remains unavailable.
 
+## Challenge 11 - Durable refund workflow
+
+Added `desk.workflows.refund.RefundWorkflow`, a deterministic local SQLite
+workflow with classify, order fetch, concurrent fraud/policy checks, refund
+calculation, approval routing, mock refund execution and mock notification.
+Runs persist state, pending approvals, events and idempotency keys in
+`workflow_runs/workflows.sqlite3` by default. Approval is submitted later with
+`desk workflow approve <run_id> approve|reject|edit-amount`, and a timeline is
+available with `desk workflow timeline <run_id>`. Effects are guarded by unique
+refund and notification idempotency keys. Model judgement is injectable for
+classification and evaluator-optimizer drafting, so unit tests use mocks and
+do not call Gemini.
+
 
