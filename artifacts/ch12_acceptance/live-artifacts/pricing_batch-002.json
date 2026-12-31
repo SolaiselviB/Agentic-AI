@@ -1,0 +1,15 @@
+{
+  "agent": "pricing-auditor",
+  "batch_id": "batch-002",
+  "findings": [
+    {
+      "order_id": "MS-10010",
+      "sku": "MS-SEN-0950",
+      "expected_price": 673.68,
+      "actual_price": 637.68,
+      "difference": -36.0,
+      "evidence": "catalog.csv:MS-SEN-0950; orders.db:MS-10010",
+      "verified": "unverified"
+    }
+  ]
+}

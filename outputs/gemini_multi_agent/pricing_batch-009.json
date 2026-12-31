@@ -1,0 +1,15 @@
+{
+  "agent": "pricing-auditor",
+  "batch_id": "batch-009",
+  "findings": [
+    {
+      "order_id": "MS-10421",
+      "sku": "MS-HOS-0522",
+      "expected_price": 28.63,
+      "actual_price": 82.63,
+      "difference": 54.0,
+      "evidence": "catalog.csv:MS-HOS-0522; orders.db:MS-10421",
+      "verified": "unverified"
+    }
+  ]
+}

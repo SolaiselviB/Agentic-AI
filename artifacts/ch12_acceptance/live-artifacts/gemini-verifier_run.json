@@ -1,0 +1,11 @@
+{
+  "findings": [],
+  "rationale": "The finding was marked as unverified in the input context, so it is excluded from the verified findings array.",
+  "partial": false,
+  "usage": {
+    "input_tokens": 206,
+    "output_tokens": 38,
+    "calls": 1,
+    "available": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "agent": "pricing-auditor",
+  "batch_id": "batch-010",
+  "findings": [
+    {
+      "order_id": "MS-10493",
+      "sku": "MS-FLT-0418",
+      "expected_price": 33.11,
+      "actual_price": 29.96,
+      "difference": -3.15,
+      "evidence": "catalog.csv:MS-FLT-0418; orders.db:MS-10493",
+      "verified": "unverified"
+    }
+  ]
+}

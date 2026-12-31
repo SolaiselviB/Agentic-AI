@@ -13,7 +13,7 @@ from pydantic import ValidationError
 from desk.llm import extract_order_request
 from desk.schemas import OrderRequest
 
-def test_extract_single_email():
+def test_extract_single_email(monkeypatch):
 
     email = """
     Hello,
@@ -25,6 +25,23 @@ def test_extract_single_email():
     John Miller
     """
 
+    expected = OrderRequest(
+        customer="John Miller",
+        intent="order",
+        line_items=[{
+            "sku": "MS-VLV-0200",
+            "description": "brass ball valves",
+            "quantity": 10,
+            "unit": None,
+        }],
+        confidence=0.99,
+    )
+    mock_client = Mock()
+    mock_client.responses.parse.return_value = SimpleNamespace(
+        output_parsed=expected
+    )
+    monkeypatch.setattr("desk.llm.get_client", lambda: mock_client)
+
     result = extract_order_request(email)
 
     print("\nStructured output:")
@@ -34,6 +51,7 @@ def test_extract_single_email():
     assert len(result.line_items) >= 1
     assert result.line_items[0].sku == "MS-VLV-0200"
     assert result.line_items[0].quantity == 10
+    mock_client.responses.parse.assert_called_once()
     
 
 def test_validation_failure_triggers_repair(monkeypatch):

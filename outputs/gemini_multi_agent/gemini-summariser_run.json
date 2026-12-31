@@ -1,0 +1,192 @@
+{
+  "summary": [
+    {
+      "customer": "Apex Process Systems",
+      "findings": [
+        {},
+        {}
+      ]
+    },
+    {
+      "customer": "Apex Water Works",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Brightwater Chemical Co",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Cedar Ridge Chemical Co",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Cedar Ridge Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Delta Chemical Co",
+      "findings": []
+    },
+    {
+      "customer": "Delta Fabrication",
+      "findings": []
+    },
+    {
+      "customer": "Eastgate Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Falcon Fabrication",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Falcon Industrial Supply",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Falcon Manufacturing",
+      "findings": []
+    },
+    {
+      "customer": "Falcon Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Falcon Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Granite Chemical Co",
+      "findings": []
+    },
+    {
+      "customer": "Granite Manufacturing",
+      "findings": []
+    },
+    {
+      "customer": "Granite Water Works",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Harbor Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Harbor Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Ironwood Industrial Supply",
+      "findings": []
+    },
+    {
+      "customer": "Ironwood Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Juniper Industrial Supply",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Juniper Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Keystone Chemical Co",
+      "findings": []
+    },
+    {
+      "customer": "Keystone Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Meridian Manufacturing",
+      "findings": []
+    },
+    {
+      "customer": "Meridian Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Meridian Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Northstar Fabrication",
+      "findings": []
+    },
+    {
+      "customer": "Northstar Industrial Supply",
+      "findings": []
+    },
+    {
+      "customer": "Northstar Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Orion Manufacturing",
+      "findings": []
+    },
+    {
+      "customer": "Orion Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Pinnacle Fabrication",
+      "findings": []
+    },
+    {
+      "customer": "Pinnacle Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Quarry Chemical Co",
+      "findings": []
+    },
+    {
+      "customer": "Quarry Fabrication",
+      "findings": []
+    },
+    {
+      "customer": "Quarry Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Redwood Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Tidewater Manufacturing",
+      "findings": [
+        {}
+      ]
+    },
+    {
+      "customer": "Tidewater Water Works",
+      "findings": [
+        {}
+      ]
+    }
+  ],
+  "partial": false,
+  "usage": {
+    "input_tokens": 1747,
+    "output_tokens": 1014,
+    "calls": 1,
+    "available": true
+  }
+}

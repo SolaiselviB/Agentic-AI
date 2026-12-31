@@ -1,3 +1,8 @@
+import os
+if os.environ.get("DESK_RUN_RETRIEVAL_EVAL") != "1":
+    import pytest
+    pytest.skip("retrieval evaluation requires explicitly enabled external services", allow_module_level=True)
+
 import json
 from desk.retrieval import retrieve_chunks
 from desk.embeddings import generate_embeddings

@@ -11,11 +11,9 @@ load_dotenv()
 
 token = os.getenv("MCP_AUTH_TOKEN")
 
-if not token:
-    raise RuntimeError("MCP_AUTH_TOKEN was not found in .env")
-
-
-async def test_server(url):
+async def probe_server(url):
+    if not token:
+        raise RuntimeError("MCP_AUTH_TOKEN was not found in .env")
     headers = {"Authorization": f"Bearer {token}"}
 
     try:
@@ -40,7 +38,7 @@ async def test_server(url):
 
 async def main():
     for port in (8002, 8003):
-        await test_server(f"http://127.0.0.1:{port}/mcp")
+        await probe_server(f"http://127.0.0.1:{port}/mcp")
 
 
 if __name__ == "__main__":

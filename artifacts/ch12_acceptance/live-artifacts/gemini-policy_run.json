@@ -1,0 +1,11 @@
+{
+  "findings": [],
+  "rationale": "No orders were provided in the input payload to audit against the policies.",
+  "partial": false,
+  "usage": {
+    "input_tokens": 2857,
+    "output_tokens": 30,
+    "calls": 1,
+    "available": true
+  }
+}

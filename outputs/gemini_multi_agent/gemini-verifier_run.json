@@ -1,0 +1,62 @@
+{
+  "findings": [
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10010",
+      "evidence": "catalog.csv:MS-SEN-0950; orders.db:MS-10010"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10012",
+      "evidence": "catalog.csv:MS-PMP-0780; orders.db:MS-10012"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10035",
+      "evidence": "catalog.csv:MS-VLV-0898; orders.db:MS-10035"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10043",
+      "evidence": "catalog.csv:MS-PMP-0126; orders.db:MS-10043"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10131",
+      "evidence": "catalog.csv:MS-VLV-0653; orders.db:MS-10131"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10147",
+      "evidence": "catalog.csv:MS-VLV-0406; orders.db:MS-10147"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10213",
+      "evidence": "catalog.csv:MS-VLV-0741; orders.db:MS-10213"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10354",
+      "evidence": "catalog.csv:MS-VLV-0741; orders.db:MS-10354"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10421",
+      "evidence": "catalog.csv:MS-HOS-0522; orders.db:MS-10421"
+    },
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10493",
+      "evidence": "catalog.csv:MS-FLT-0418; orders.db:MS-10493"
+    }
+  ],
+  "rationale": "All listed findings were verified by cross-referencing the catalog unit prices with the corresponding order items in the provided database context.",
+  "partial": false,
+  "usage": {
+    "input_tokens": 2061,
+    "output_tokens": 713,
+    "calls": 1,
+    "available": true
+  }
+}

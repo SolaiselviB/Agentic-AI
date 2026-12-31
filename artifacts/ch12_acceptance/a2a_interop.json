@@ -1,0 +1,68 @@
+{
+  "discovery": {
+    "protocolVersion": "1.0.0",
+    "name": "desk-pricing-auditor",
+    "description": "Audits order prices against the Meridian product catalog",
+    "version": "ch12",
+    "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+    },
+    "defaultInputModes": [
+      "application/json"
+    ],
+    "defaultOutputModes": [
+      "application/json"
+    ],
+    "skills": [
+      {
+        "id": "pricing-audit",
+        "name": "Pricing audit",
+        "description": "Compare order line prices with catalog prices",
+        "tags": [
+          "pricing",
+          "orders"
+        ]
+      }
+    ],
+    "url": "http://127.0.0.1:53827"
+  },
+  "task": {
+    "jsonrpc": "2.0",
+    "id": "independent-1",
+    "result": {
+      "id": "interop",
+      "status": {
+        "state": "completed"
+      },
+      "artifacts": [
+        {
+          "name": "pricing-report",
+          "parts": [
+            {
+              "data": {
+                "agent": "pricing-auditor",
+                "batch_id": "interop",
+                "findings": [
+                  {
+                    "order_id": "MS-10010",
+                    "sku": "MS-SEN-0950",
+                    "expected_price": 673.68,
+                    "actual_price": 637.68,
+                    "difference": -36.0,
+                    "evidence": "catalog.csv:MS-SEN-0950; orders.db:MS-10010",
+                    "verified": "unverified"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "invalid_request": {
+    "type": "HTTPError",
+    "message": "HTTP Error 400: Bad Request"
+  }
+}

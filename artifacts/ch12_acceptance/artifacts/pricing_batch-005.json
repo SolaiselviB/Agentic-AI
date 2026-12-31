@@ -1,0 +1,15 @@
+{
+  "agent": "pricing-auditor",
+  "batch_id": "batch-005",
+  "findings": [
+    {
+      "order_id": "MS-10213",
+      "sku": "MS-VLV-0741",
+      "expected_price": 18.38,
+      "actual_price": 20.71,
+      "difference": 2.33,
+      "evidence": "catalog.csv:MS-VLV-0741; orders.db:MS-10213",
+      "verified": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "summary": [
+    {
+      "customer": "Apex Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Delta Fabrication",
+      "findings": []
+    },
+    {
+      "customer": "Falcon Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Harbor Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Keystone Water Works",
+      "findings": []
+    },
+    {
+      "customer": "Northstar Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Orion Manufacturing",
+      "findings": []
+    },
+    {
+      "customer": "Quarry Fabrication",
+      "findings": []
+    },
+    {
+      "customer": "Quarry Process Systems",
+      "findings": []
+    },
+    {
+      "customer": "Tidewater Water Works",
+      "findings": [
+        {}
+      ]
+    }
+  ],
+  "partial": false,
+  "usage": {
+    "input_tokens": 337,
+    "output_tokens": 246,
+    "calls": 1,
+    "available": true
+  }
+}

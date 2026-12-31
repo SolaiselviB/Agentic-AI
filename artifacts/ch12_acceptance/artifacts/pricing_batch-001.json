@@ -1,0 +1,42 @@
+{
+  "agent": "pricing-auditor",
+  "batch_id": "batch-001",
+  "findings": [
+    {
+      "order_id": "MS-10010",
+      "sku": "MS-SEN-0950",
+      "expected_price": 673.68,
+      "actual_price": 637.68,
+      "difference": -36.0,
+      "evidence": "catalog.csv:MS-SEN-0950; orders.db:MS-10010",
+      "verified": "unverified"
+    },
+    {
+      "order_id": "MS-10012",
+      "sku": "MS-PMP-0780",
+      "expected_price": 1388.2,
+      "actual_price": 1578.11,
+      "difference": 189.91,
+      "evidence": "catalog.csv:MS-PMP-0780; orders.db:MS-10012",
+      "verified": "unverified"
+    },
+    {
+      "order_id": "MS-10035",
+      "sku": "MS-VLV-0898",
+      "expected_price": 242.6,
+      "actual_price": 269.75,
+      "difference": 27.15,
+      "evidence": "catalog.csv:MS-VLV-0898; orders.db:MS-10035",
+      "verified": "unverified"
+    },
+    {
+      "order_id": "MS-10043",
+      "sku": "MS-PMP-0126",
+      "expected_price": 1705.8,
+      "actual_price": 1896.09,
+      "difference": 190.29,
+      "evidence": "catalog.csv:MS-PMP-0126; orders.db:MS-10043",
+      "verified": "unverified"
+    }
+  ]
+}

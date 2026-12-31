@@ -1,0 +1,17 @@
+{
+  "findings": [
+    {
+      "finding_type": "price_mismatch",
+      "order_id": "MS-10010",
+      "evidence": "catalog price for MS-SEN-0950 is 673.68, but order MS-10010 unit_price is 637.68"
+    }
+  ],
+  "rationale": "Audited order MS-10010 item MS-SEN-0950 against the catalog price. The catalog lists 673.68 while the order charged 637.68, resulting in a discrepancy.",
+  "partial": false,
+  "usage": {
+    "input_tokens": 213,
+    "output_tokens": 152,
+    "calls": 1,
+    "available": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent": "pricing-auditor",
+  "batch_id": "batch-003",
+  "findings": [
+    {
+      "order_id": "MS-10131",
+      "sku": "MS-VLV-0653",
+      "expected_price": 27.75,
+      "actual_price": 23.62,
+      "difference": -4.13,
+      "evidence": "catalog.csv:MS-VLV-0653; orders.db:MS-10131",
+      "verified": "unverified"
+    },
+    {
+      "order_id": "MS-10147",
+      "sku": "MS-VLV-0406",
+      "expected_price": 41.91,
+      "actual_price": 35.71,
+      "difference": -6.2,
+      "evidence": "catalog.csv:MS-VLV-0406; orders.db:MS-10147",
+      "verified": "unverified"
+    }
+  ]
+}

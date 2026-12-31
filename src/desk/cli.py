@@ -145,6 +145,7 @@ from desk.generation import generate_answer
 from desk.harness import HarnessRunner, PermissionMode
 from desk.harness.sandbox import Sandbox, SandboxUnavailable
 from desk.workflows.refund import RefundWorkflow
+from desk.multi_agent.orchestrator import AuditOrchestrator
 
 
 def main():
@@ -208,6 +209,16 @@ def main():
     workflow_timeline.add_argument("run_id")
     workflow_timeline.add_argument("--root", default="workflow_runs")
 
+    audit_parser = subparsers.add_parser("audit", help="Run order audits")
+    audit_sub = audit_parser.add_subparsers(dest="audit_command", required=True)
+    multi = audit_sub.add_parser("multi-agent")
+    multi.add_argument("--artifact-root", default="outputs/multi_agent")
+    multi.add_argument("--batch-size", type=int, default=50)
+    multi.add_argument("--concurrency", type=int, default=4)
+    audit_sub.add_parser("gemini-multi-agent")
+    audit_sub.add_parser("gemini-single-agent")
+    audit_sub.add_parser("single-agent")
+
     args = parser.parse_args()
 
     if args.command == "ask":
@@ -251,6 +262,39 @@ def main():
             print(json.dumps(workflow.approve(args.run_id, args.decision, args.amount), indent=2))
         else:
             print(json.dumps(workflow.timeline(args.run_id), indent=2))
+
+    elif args.command == "audit":
+        import sqlite3
+        from desk.tools import DB_PATH
+        rows=[]
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.row_factory=sqlite3.Row
+            for order in conn.execute("SELECT id, customer, status FROM orders ORDER BY id"):
+                items=[dict(item) for item in conn.execute("SELECT sku, quantity, unit_price FROM order_items WHERE order_id=?", (order["id"],))]
+                rows.append({"order_id":order["id"],"customer":order["customer"],"status":order["status"],"items":items})
+        root = Path(__file__).resolve().parents[2] / "seed_data"
+        if args.audit_command == "multi-agent":
+            import threading
+            from desk.multi_agent.a2a import serve
+            from desk.multi_agent.pricing_auditor import PricingAuditor
+            a2a_server = serve(PricingAuditor(root/"catalog.csv"), port=0)
+            threading.Thread(target=a2a_server.serve_forever, daemon=True).start()
+            try:
+                pricing_url = f"http://127.0.0.1:{a2a_server.server_address[1]}"
+                report=AuditOrchestrator(root/"catalog.csv", root/"policies", Path(args.artifact_root), args.batch_size, args.concurrency).run(rows, pricing_url=pricing_url)
+            finally:
+                a2a_server.shutdown(); a2a_server.server_close()
+        elif args.audit_command == "gemini-multi-agent":
+            report=AuditOrchestrator(root/"catalog.csv", root/"policies", Path("outputs/gemini_multi_agent"), 50, 4).run_gemini(rows)
+        elif args.audit_command == "gemini-single-agent":
+            from desk.multi_agent.baseline import run_single_agent
+            from desk.multi_agent.gemini_baseline import run_single_agent_gemini
+            deterministic = run_single_agent(rows, root/"catalog.csv", root/"policies")
+            report = run_single_agent_gemini(rows, deterministic)
+        else:
+            from desk.multi_agent.baseline import run_single_agent
+            report=run_single_agent(rows, root/"catalog.csv", root/"policies")
+        print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
     main()

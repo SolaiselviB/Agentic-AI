@@ -1,0 +1,11 @@
+{
+  "findings": [],
+  "rationale": "All listed orders have a status of cancelled. Under the Backorders & Cancellations policy (POL-ORD-02), orders in processing status may be cancelled free of charge and orders older than 60 days on backorder are cancelled automatically. No policy violations or discrepancies are identified from the provided order statuses and policies.",
+  "partial": false,
+  "usage": {
+    "input_tokens": 3762,
+    "output_tokens": 81,
+    "calls": 1,
+    "available": true
+  }
+}

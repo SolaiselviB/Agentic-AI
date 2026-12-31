@@ -139,10 +139,12 @@ class _GeminiResponses:
         return wrapped
 
     def parse(self, *, model, instructions=None, input=None, text_format=None, **kwargs):
+        response_schema = self._developer_schema(text_format) if text_format else None
         config = types.GenerateContentConfig(
             system_instruction=instructions,
             response_mime_type="application/json",
-            response_schema=text_format,
+            response_schema=response_schema,
+            max_output_tokens=kwargs.get("max_output_tokens"),
         )
         response = self.client.models.generate_content(
             model=model, contents=self._contents(input), config=config,
@@ -151,6 +153,25 @@ class _GeminiResponses:
         raw = json.loads(wrapped.output_text)
         wrapped.output_parsed = text_format.model_validate(raw) if text_format else raw
         return wrapped
+
+    @staticmethod
+    def _developer_schema(model):
+        """Return a Gemini Developer API-compatible JSON schema.
+
+        Pydantic emits ``additionalProperties: false`` for object models.
+        Gemini Developer API structured output rejects that keyword. The
+        response is still validated with the original Pydantic model above.
+        """
+        schema = model.model_json_schema()
+
+        def strip(value):
+            if isinstance(value, dict):
+                return {k: strip(v) for k, v in value.items() if k != "additionalProperties"}
+            if isinstance(value, list):
+                return [strip(item) for item in value]
+            return value
+
+        return strip(schema)
 
     @staticmethod
     def _stream(response):
@@ -163,7 +184,8 @@ class _GeminiResponses:
 
 class _GeminiClient:
     def __init__(self, api_key):
-        self._client = genai.Client(api_key=api_key)
+        # google-genai exposes timeout through HttpOptions (milliseconds).
+        self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(TIMEOUT * 1000)))
         self.responses = _GeminiResponses(self._client)
 
 SYSTEM_PROMPT = """

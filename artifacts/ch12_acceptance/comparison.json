@@ -1,0 +1,27 @@
+{
+  "mode": "deterministic_paired",
+  "selected_order_ids": [
+    "MS-10001",
+    "MS-10002",
+    "MS-10003",
+    "MS-10004",
+    "MS-10005",
+    "MS-10006",
+    "MS-10007",
+    "MS-10008",
+    "MS-10009",
+    "MS-10010"
+  ],
+  "selected_planted_mismatch_count": 1,
+  "multi_wall_clock_seconds": 0.09503729990683496,
+  "single_wall_clock_seconds": 0.04231459996663034,
+  "multi_provider_calls": 0,
+  "single_provider_calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "pricing_found": 10,
+  "pricing_verified": 10,
+  "comparable": true,
+  "token_multiple": null
+}

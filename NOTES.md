@@ -279,4 +279,53 @@ refund and notification idempotency keys. Model judgement is injectable for
 classification and evaluator-optimizer drafting, so unit tests use mocks and
 do not call Gemini.
 
+## Challenge 12 - Multi-agent order audit
 
+Added `src/desk/multi_agent/` with pricing, policy, summarisation, verifier,
+artifact storage, orchestrator and single-agent baseline components. Pricing and
+policy batches run concurrently with bounded worker count. Results are compact
+JSON artifacts keyed by agent and batch. Failures are retried with bounded
+backoff and returned as partial-result metadata.
+
+The pricing auditor is exposed through a genuine HTTP service with an agent card
+at `/.well-known/agent-card.json` and a JSON task endpoint at `/a2a/tasks`. The
+orchestrator can call that endpoint through `call_pricing_agent`.
+
+Verified seed-data audit results are 10 pricing mismatches across 500 orders and
+1,379 order lines. No missing SKUs or duplicate order/SKU pairs were found.
+
+The official A2A SDK was not installed and the documentation lookup was
+unavailable from this environment, so no SDK dependency was added. The current
+implementation uses explicit HTTP transport, an agent card and structured task
+messages. Focused tests were added, but pytest could not run in the disposable
+container because network access is disabled and pytest was not preinstalled.
+No performance or token comparison numbers are claimed.
+
+Gemini specialist layer:
+
+- Added isolated pricing, policy, summariser and verifier specialist wrappers
+  using the existing `desk.llm.get_client().responses.parse` Gemini interface.
+- Each specialist has a separate system prompt, compact input payload, output
+  schema and call/token budget.
+- Usage metadata is recorded per specialist when Gemini returns it. Missing
+  metadata remains unavailable and is never estimated.
+- `AuditOrchestrator.run_gemini()` keeps deterministic source findings
+  authoritative and returns Gemini judgements as advisory outputs.
+- Automated specialist tests use mocked provider responses only. No live Gemini
+  experiment was run in this environment.
+
+Challenge 12 review updates:
+
+- The verifier now recomputes pricing expected price, actual price and
+  difference from the catalog and marks fabricated values `incorrect`.
+- Policy auditing now parses policy effective dates and selects the latest
+  applicable returns policy for a supplied date. The 2026 revised policy is
+  selected for 2026 dates, while the 2025 policy is selected for 2025 dates.
+- Focused and full pytest commands were attempted but could not start because
+  `python` is unavailable on the host PATH. The existing `.venv312` launcher
+  references a missing base interpreter. Docker syntax compilation succeeded.
+
+
+### Challenge 12 Gemini output hardening
+
+Gemini specialist schemas now require an order identifier for every finding and a non-empty customer summary, while retaining Pydantic validation and rejecting empty/malformed structured responses. Specialist prompts receive compact source evidence: catalog/order rows, all dated policy documents, independent verifier inputs, and prior specialist outputs. `max_tokens` is a measured input-plus-output provider-token budget; a call that returns usage above the limit is explicitly marked partial as a post-call overrun (without inventing usage).
